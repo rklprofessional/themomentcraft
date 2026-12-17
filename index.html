@@ -1,29 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TheMomentCraft — Custom Photo Framing &amp; Retouching Studio (themomentcraft.in)</title>
-  <meta name="description" content="TheMomentCraft (themomentcraft.in) — Custom photo framing, retouching, and archival prints in India. Preview frames live and order on WhatsApp." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self';" />
+  <title>TheMomentCraft — Custom Photo Framing &amp; Retouching Studio in Delhi (themomentcraft.in)</title>
+  <meta name="description" content="TheMomentCraft (themomentcraft.in) — Bespoke photo framing, retouching, and archival prints in Delhi. Preview mouldings, white borders, and Indian sizes live, then order on WhatsApp." />
   <link rel="canonical" href="https://themomentcraft.in/" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
+            brand: '#D4403A',
+            brandDark: '#B9322C',
+            espresso: '#3B312F',
             ivory: '#FAF8F5',
-            cream: '#F3EFEA',
-            charcoal: '#1F1F1F',
+            cream: '#F4EFE8',
+            charcoal: '#1F1B1A',
             bronze: '#B8860B',
             bronzeDark: '#966B07',
             sage: '#2E6F40',
           },
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             serif: ['"Cormorant Garamond"', 'serif'],
           },
         },
@@ -32,13 +37,13 @@
   </script>
   <style>
     body {
-      background-color: #FAF8F5;
-      color: #1F1F1F;
+      background-color: #FFFFFF;
+      color: #1F1B1A;
     }
 
     .gallery-wall-bg {
-      background-color: #F4F0E8;
-      background-image: radial-gradient(#DFD8CC 1px, transparent 1px);
+      background-color: #F6F2EB;
+      background-image: radial-gradient(#DFD7CA 1px, transparent 1px);
       background-size: 20px 20px;
     }
 
@@ -87,59 +92,77 @@
         inset 0 -3px 6px rgba(15, 8, 4, 0.8);
     }
 
-    #previewPhotoImg { -webkit-touch-callout: none; -webkit-user-drag: none; }
+    #previewPhotoImg {
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+    }
 
     input[type="range"] {
-      accent-color: #B8860B;
+      accent-color: #D4403A;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-bronze/20">
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-brand/15">
 
   <!-- Toast Notification Banner -->
-  <div id="toastBanner" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 transform transition-all duration-300 translate-y-[-20px] opacity-0 pointer-events-none">
-    <div id="toastCard" class="rounded-2xl shadow-xl border p-4 bg-white border-bronze/30 flex items-start gap-3">
-      <div id="toastIcon" class="w-8 h-8 rounded-full bg-bronze/15 text-bronze flex items-center justify-center shrink-0 mt-0.5">
+  <div id="toastBanner" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:w-96 z-50 transform transition-all duration-300 translate-y-[20px] opacity-0 pointer-events-none">
+    <div class="rounded-2xl shadow-2xl border p-4 bg-white border-stone-200 flex items-start gap-3">
+      <div class="w-8 h-8 rounded-full bg-brand/10 text-brand flex items-center justify-center shrink-0 mt-0.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       </div>
       <div class="flex-1 min-w-0">
-        <p id="toastTitle" class="text-sm font-semibold text-charcoal">Notification</p>
+        <p id="toastTitle" class="text-sm font-bold text-charcoal">Notification</p>
         <p id="toastMessage" class="text-xs text-stone-600 mt-0.5 leading-relaxed"></p>
       </div>
-      <button onclick="hideToast()" class="text-stone-400 hover:text-charcoal p-1 rounded-lg" aria-label="Close notification">
+      <button type="button" onclick="hideToast()" class="text-stone-400 hover:text-charcoal p-1 rounded-lg" aria-label="Close notification">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <a href="#studio" onclick="switchView('studio')" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-charcoal text-ivory flex items-center justify-center shadow-sm border border-bronze/40 group-hover:border-bronze transition">
-          <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+  <!-- Top Announcement Strip -->
+  <div id="topAnnouncementBar" class="bg-espresso text-stone-200 text-[11px] sm:text-xs py-2 px-4 relative">
+    <div class="max-w-7xl mx-auto flex items-center justify-center text-center pr-6">
+      <span>Handcrafted in India • Custom Framing, Retouching &amp; High Quality Print • Pan-India Doorstep Delivery</span>
+    </div>
+    <button type="button" onclick="document.getElementById('topAnnouncementBar').classList.add('hidden')" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white p-1" aria-label="Dismiss announcement">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Top Navigation Header (Customer-Focused — Admin moved to footer) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-[0_1px_12px_rgba(0,0,0,0.03)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#top" onclick="switchView('studio')" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center shadow-sm group-hover:bg-brandDark transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="3" width="18" height="18" rx="2" />
             <rect x="7" y="7" width="10" height="10" rx="1" />
             <path d="M3 3l4 4M21 3l-4 4M3 21l4-4M21 21l-4-4" />
           </svg>
         </div>
         <div>
-          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-charcoal block leading-none">TheMomentCraft</span>
-          <span class="text-[11px] uppercase tracking-widest text-bronze font-semibold block mt-0.5">Bespoke Photo Framing • themomentcraft.in</span>
+          <span class="font-serif text-2xl sm:text-[26px] font-bold tracking-tight text-brand block leading-none">TheMomentCraft</span>
+          <span class="text-[10px] uppercase tracking-[0.18em] text-stone-500 font-semibold block mt-0.5">Delhi Framing Studio • themomentcraft.in</span>
         </div>
       </a>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="toggleViewBtn" onclick="handleAdminToggle()" class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-stone-300 bg-white hover:bg-stone-100 text-charcoal transition flex items-center gap-1.5 shadow-sm">
-          <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <span id="toggleViewLabel">Studio Admin</span>
-          <span id="adminOrderBadge" class="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-bronze/15 text-bronze">0</span>
-        </button>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="#studio" onclick="switchView('studio')" class="hover:text-brand transition">Live Preview Studio</a>
+        <a href="#popular-frames" onclick="switchView('studio')" class="hover:text-brand transition">Mouldings</a>
+        <a href="#how-it-works" onclick="switchView('studio')" class="hover:text-brand transition">How It Works</a>
+        <a href="#sizes-guide" onclick="switchView('studio')" class="hover:text-brand transition">Sizes &amp; Occasions</a>
+        <a href="#quality-promise" onclick="switchView('studio')" class="hover:text-brand transition">Photo Quality</a>
+        <a href="#contact" onclick="switchView('studio')" class="hover:text-brand transition">Delhi Studio</a>
+      </nav>
 
-        <button type="button" id="headerWhatsappBtn" onclick="openWhatsAppOrder(event)" class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-sm transition flex items-center gap-2">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button type="button" onclick="scrollToStudioStep('uploadDropzone')" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand hover:bg-brandDark text-white shadow-sm transition">
+          Upload &amp; Frame
+        </button>
+        <button type="button" onclick="handleQuickWhatsApp(event)" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-sm transition">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-          <span class="hidden sm:inline">Order on WhatsApp</span>
-          <span class="sm:hidden">WhatsApp</span>
+          <span>WhatsApp</span>
         </button>
       </div>
     </div>
@@ -147,418 +170,845 @@
 
   <!-- ==================== CUSTOMER STUDIO VIEW ==================== -->
   <main id="studioView" class="flex-1">
-    <section class="border-b border-stone-200/70 bg-gradient-to-b from-cream/70 to-ivory py-6 sm:py-8">
+
+    <!-- 1. HERO BANNER (Heyframes-Inspired Editorial Hero + Overlapping Quick Cards) -->
+    <section id="top" class="bg-white pt-4 sm:pt-6 pb-10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bronze/10 text-bronze text-xs font-semibold mb-2">
-              <span>✨ Handcrafted in India</span>
-              <span>•</span>
-              <span>Retouch image</span>
-              <span>•</span>
-              <span>Enhance details</span>
-              <span>•</span>
-              <span>High quality print</span>
+        <div class="relative rounded-3xl bg-brand overflow-hidden shadow-xl">
+          <!-- Subtle decorative gradient -->
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-black/15"></div>
+
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center px-6 sm:px-10 lg:px-14 pt-10 pb-24 sm:pt-14 sm:pb-28">
+            <div class="lg:col-span-6 text-white space-y-5 z-10">
+              <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-semibold">
+                <span>The Moment Frame</span>
+                <span>•</span>
+                <span>Handcrafted in India</span>
+                <span>•</span>
+                <span>Custom Framing &amp; Retouching</span>
+                <span>•</span>
+                <span>High Quality Print</span>
+              </div>
+
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.06] tracking-tight">
+                Frame Your Moments With Studio Precision.
+              </h1>
+
+              <p class="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
+                Upload your untouched full-resolution photo, preview Indian standard sizes (4×6 up to 20×30) in handcrafted mouldings &amp; corner styles live, and let our Delhi studio retouch, print, and deliver directly to you.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="#studio" class="px-6 py-3 rounded-full bg-white text-brand hover:bg-ivory font-bold text-sm shadow-md transition inline-flex items-center gap-2">
+                  <span>Open Live Frame Studio</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </a>
+                <a href="#how-it-works" class="px-5 py-3 rounded-full border border-white/35 text-white hover:bg-white/10 font-semibold text-sm transition">
+                  How It Works
+                </a>
+              </div>
             </div>
-            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-charcoal leading-tight">
-              Turn Your Cherished Moments Into Gallery Art
-            </h1>
-            <p class="text-sm sm:text-base text-stone-600 mt-1.5 max-w-2xl">
-              Select your frame moulding, preview your photo in standard Indian sizes, and submit your order. We retouch, print on archival photo paper, frame, and confirm payment directly with you.
-            </p>
+
+            <!-- Right Hero Framed Collage -->
+            <div class="lg:col-span-6 relative h-[280px] sm:h-[340px] flex items-center justify-center overflow-hidden">
+              <!-- Left tilted teak frame -->
+              <div class="frame-teak absolute left-1/2 -translate-x-[155px] sm:-translate-x-[195px] translate-y-3 -rotate-6 p-2.5 sm:p-3 rounded-sm w-32 sm:w-40 h-44 sm:h-56 shadow-2xl z-10">
+                <div class="w-full h-full bg-white p-1.5">
+                  <img src="assets/hero-family.jpg" alt="Family portrait in teak frame" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <!-- Center dominant dark walnut frame -->
+              <div class="frame-walnut relative z-20 p-3 sm:p-4 rounded-sm w-40 sm:w-52 h-52 sm:h-64 shadow-2xl">
+                <div class="w-full h-full bg-[#FAF7F2] p-2">
+                  <img src="assets/hero-wedding.jpg" alt="Wedding memory in walnut frame" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <!-- Right tilted antique gold frame -->
+              <div class="frame-gold absolute left-1/2 translate-x-[25px] sm:translate-x-[35px] translate-y-4 rotate-6 p-2.5 sm:p-3 rounded-sm w-32 sm:w-40 h-44 sm:h-56 shadow-2xl z-10">
+                <div class="w-full h-full bg-white p-1.5">
+                  <img src="assets/tabletop-gifts.jpg" alt="Handcrafted tabletop frames" class="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2 text-xs text-stone-600 shrink-0">
-            <div class="bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 shadow-sm">
-              <span class="font-semibold text-charcoal block">1. Full-Res Master Saved</span>
-              <span>Original pixels kept intact</span>
-            </div>
-            <div class="bg-white border border-stone-200 rounded-xl px-3.5 py-2.5 shadow-sm">
-              <span class="font-semibold text-charcoal block">2. Personal Retouching</span>
-              <span>Color &amp; clarity check included</span>
-            </div>
+        </div>
+
+        <!-- 3 Anchored Quick Action Cards (matching reference design) -->
+        <div class="relative z-20 max-w-5xl mx-auto px-3 sm:px-6 -mt-14 sm:-mt-16">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+            <button type="button" onclick="scrollToStudioStep('uploadDropzone')" class="text-left rounded-2xl bg-brandDark/95 hover:bg-brandDark text-white p-5 shadow-lg border border-white/15 transition group">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base">1. Upload &amp; Frame</span>
+                <span class="text-white/80 group-hover:translate-x-1 transition">→</span>
+              </div>
+              <p class="text-xs text-white/85 mt-1.5 leading-relaxed">Upload your original full-res photo up to 35 MB with zero quality compression.</p>
+            </button>
+
+            <a href="#studio" class="text-left rounded-2xl bg-white hover:bg-ivory text-charcoal p-5 shadow-xl border border-stone-200 transition group">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base text-brand">2. Live Frame Studio</span>
+                <span class="text-brand group-hover:translate-x-1 transition">→</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">Test Portrait/Landscape, Indian sizes 4×6 to 20×30, white border &amp; live DPI.</p>
+            </a>
+
+            <a href="#how-it-works" class="text-left rounded-2xl bg-brandDark/95 hover:bg-brandDark text-white p-5 shadow-lg border border-white/15 transition group">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base">3. Retouch &amp; Deliver</span>
+                <span class="text-white/80 group-hover:translate-x-1 transition">→</span>
+              </div>
+              <p class="text-xs text-white/85 mt-1.5 leading-relaxed">Careful retouching, archival printing &amp; direct WhatsApp/UPI confirmation.</p>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="studio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- 2. POPULAR MOULDINGS & CORNER STYLES SHOWCASE -->
+    <section id="popular-frames" class="py-10 sm:py-14 bg-white border-b border-stone-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand">Handcrafted Mouldings &amp; Corners</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">Popular Frame Finishes</h2>
+          </div>
+          <a href="#studio" class="text-xs sm:text-sm font-bold text-brand hover:text-brandDark transition inline-flex items-center gap-1">
+            <span>Customize in Live Studio</span>
+            <span>→</span>
+          </a>
+        </div>
 
-        <!-- LEFT: Live Frame Preview Stage -->
-        <div class="lg:col-span-7 lg:sticky lg:top-24 space-y-4">
-          <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
-            <div class="px-4 sm:px-6 py-3.5 border-b border-stone-100 flex flex-wrap items-center justify-between gap-2 bg-cream/40">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
-                <span class="text-xs sm:text-sm font-semibold text-charcoal">Live Wall Preview</span>
-                <span id="previewBadgeSpecs" class="text-xs px-2.5 py-0.5 rounded-full bg-stone-200/80 text-stone-700 font-medium">
-                  Classic Teak • 12×18 in (Portrait)
-                </span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="resetPhotoTransform()" class="text-xs font-medium text-stone-600 hover:text-charcoal px-2.5 py-1 rounded-lg hover:bg-stone-200/60 transition">
-                  Reset Fit
-                </button>
-              </div>
-            </div>
+        <div id="popularShowcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+      </div>
+    </section>
 
-            <div class="gallery-wall-bg relative min-h-[340px] sm:min-h-[450px] p-6 sm:p-10 flex flex-col items-center justify-center overflow-hidden select-none">
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/[0.04] via-transparent to-white/40"></div>
+    <!-- 3. INTERACTIVE LIVE FRAME PREVIEW STUDIO -->
+    <section id="studio" class="bg-ivory py-10 sm:py-14 border-b border-stone-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand">Interactive Studio</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">Live Frame Preview &amp; Order Builder</h2>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1">Pick your moulding, orientation, Indian print size, white border, and upload your photo to see it framed in real time.</p>
+          </div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-sage bg-sage/10 px-3.5 py-2 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span>No payment collected on site — confirm on WhatsApp</span>
+          </div>
+        </div>
 
-              <div id="liveFrameOuter" class="frame-teak relative transition-all duration-300 p-4 sm:p-6 rounded-[4px]" style="width: 260px; height: 390px;">
-                <div id="frameCornerOverlay" class="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300 opacity-0">
-                  <svg class="w-10 h-10 sm:w-12 sm:h-12 absolute top-0 left-0 text-amber-200/90 drop-shadow" viewBox="0 0 60 60" fill="currentColor">
-                    <path d="M0 0h42c-12 4-20 12-24 24C14 32 8 38 0 42V0zm8 8v18c4-6 10-12 18-18H8z"/>
-                  </svg>
-                  <svg class="w-10 h-10 sm:w-12 sm:h-12 absolute top-0 right-0 text-amber-200/90 drop-shadow rotate-90" viewBox="0 0 60 60" fill="currentColor">
-                    <path d="M0 0h42c-12 4-20 12-24 24C14 32 8 38 0 42V0zm8 8v18c4-6 10-12 18-18H8z"/>
-                  </svg>
-                  <svg class="w-10 h-10 sm:w-12 sm:h-12 absolute bottom-0 right-0 text-amber-200/90 drop-shadow rotate-180" viewBox="0 0 60 60" fill="currentColor">
-                    <path d="M0 0h42c-12 4-20 12-24 24C14 32 8 38 0 42V0zm8 8v18c4-6 10-12 18-18H8z"/>
-                  </svg>
-                  <svg class="w-10 h-10 sm:w-12 sm:h-12 absolute bottom-0 left-0 text-amber-200/90 drop-shadow -rotate-90" viewBox="0 0 60 60" fill="currentColor">
-                    <path d="M0 0h42c-12 4-20 12-24 24C14 32 8 38 0 42V0zm8 8v18c4-6 10-12 18-18H8z"/>
-                  </svg>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- LEFT: Live Frame Preview Stage -->
+          <div class="lg:col-span-7 lg:sticky lg:top-24 space-y-4">
+            <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
+              <!-- Preview Top Toolbar (Requirement #2: White Border Toggle placed cleanly between Live Wall Preview & Reset Fit) -->
+              <div class="px-4 sm:px-5 py-3.5 border-b border-stone-100 flex flex-wrap items-center justify-between gap-2.5 bg-cream/40">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sage shrink-0"></span>
+                  <span class="text-xs sm:text-sm font-bold text-charcoal">Live Wall Preview</span>
+                  <span id="previewBadgeSpecs" class="text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full bg-stone-200/80 text-stone-700 font-medium truncate">
+                    Classic Teak Wood • 12×18 in (Portrait)
+                  </span>
                 </div>
 
-                <div id="liveFrameMat" class="w-full h-full bg-[#FAF7F2] p-1.5 sm:p-2 shadow-inner transition-all duration-300">
-                  <div id="photoViewport" class="relative w-full h-full bg-stone-200 overflow-hidden cursor-grab active:cursor-grabbing flex items-center justify-center">
-                    <img
-                      id="previewPhotoImg"
-                      src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85"
-                      alt="Framed preview"
-                      draggable="false" oncontextmenu="return false;"
-                      class="max-w-none select-none transition-transform duration-75"
-                      style="transform: translate(0px, 0px) scale(1);"
-                    />
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    id="whiteBorderToggleBtn"
+                    onclick="toggleWhiteBorder()"
+                    aria-pressed="true"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand/30 bg-brand/10 text-brand hover:bg-brand/15 transition"
+                    title="Add or remove white mat border around your photo"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <rect x="7" y="7" width="10" height="10" rx="1" />
+                    </svg>
+                    <span id="whiteBorderBtnLabel">White Border: On</span>
+                  </button>
 
-                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.06] to-white/[0.16]"></div>
+                  <button type="button" onclick="resetPhotoTransform()" class="text-xs font-semibold text-stone-600 hover:text-charcoal px-2.5 py-1.5 rounded-lg hover:bg-stone-200/70 transition">
+                    Reset Fit
+                  </button>
+                </div>
+              </div>
 
-                    <div id="sampleBadgeOverlay" class="absolute bottom-2.5 left-2.5 right-2.5 bg-charcoal/75 backdrop-blur-sm text-ivory px-3 py-1.5 rounded-lg text-[11px] flex items-center justify-between">
-                      <span>Sample Wedding Photo</span>
-                      <label for="photoUploadInput" class="underline text-amber-300 font-semibold cursor-pointer hover:text-amber-200">Upload Yours</label>
+              <!-- Wall Stage -->
+              <div class="gallery-wall-bg relative min-h-[340px] sm:min-h-[460px] p-6 sm:p-10 flex flex-col items-center justify-center overflow-hidden select-none">
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/[0.04] via-transparent to-white/40"></div>
+
+                <div id="liveFrameOuter" class="frame-teak relative transition-all duration-300 p-4 sm:p-6 rounded-[4px]" style="width: 260px; height: 390px;">
+                  <div id="frameCornerOverlay" class="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300 opacity-0">
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12 absolute top-0 left-0 text-amber-200/90 drop-shadow" viewBox="0 0 60 60" fill="currentColor">
+                      <path d="M0 0h42c-12 4-20 12-24 24C14 32 8 38 0 42V0zm8 8v18c4-6 10-12 18-18H8z"/>
+                    </svg>
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12 absolute top-0 right-0 text-amber-200/90 drop-shadow rotate-90" viewBox="0 0 60 60" fill="currentColor">
+                      <path d="M0 0h42c-12 4-20 12-24 24C14 32 8 38 0 42V0zm8 8v18c4-6 10-12 18-18H8z"/>
+                    </svg>
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12 absolute bottom-0 right-0 text-amber-200/90 drop-shadow rotate-180" viewBox="0 0 60 60" fill="currentColor">
+                      <path d="M0 0h42c-12 4-20 12-24 24C14 32 8 38 0 42V0zm8 8v18c4-6 10-12 18-18H8z"/>
+                    </svg>
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12 absolute bottom-0 left-0 text-amber-200/90 drop-shadow -rotate-90" viewBox="0 0 60 60" fill="currentColor">
+                      <path d="M0 0h42c-12 4-20 12-24 24C14 32 8 38 0 42V0zm8 8v18c4-6 10-12 18-18H8z"/>
+                    </svg>
+                  </div>
+
+                  <div id="liveFrameMat" class="w-full h-full bg-[#FAF7F2] p-2 sm:p-3 shadow-inner transition-all duration-300">
+                    <div id="photoViewport" class="relative w-full h-full bg-stone-200 overflow-hidden cursor-grab active:cursor-grabbing flex items-center justify-center">
+                      <img
+                        id="previewPhotoImg"
+                        src="assets/hero-wedding.jpg"
+                        alt="Framed preview"
+                        draggable="false"
+                        oncontextmenu="return false;"
+                        class="max-w-none select-none transition-transform duration-75"
+                        style="transform: translate(0px, 0px) scale(1);"
+                      />
+
+                      <div id="heicPreviewFallback" class="hidden absolute inset-0 bg-ivory flex flex-col items-center justify-center p-4 text-center">
+                        <span class="text-xs font-bold text-charcoal">Original Photo Attached</span>
+                        <span id="heicFileNameHint" class="text-[11px] text-stone-500 mt-1 break-all"></span>
+                      </div>
+
+                      <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.06] to-white/[0.14]"></div>
+
+                      <div id="sampleBadgeOverlay" class="absolute bottom-2.5 left-2.5 right-2.5 bg-charcoal/80 backdrop-blur-sm text-ivory px-3 py-1.5 rounded-lg text-[11px] flex items-center justify-between gap-2">
+                        <span>Sample Wedding Photo</span>
+                        <label for="photoUploadInput" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" class="underline text-amber-300 font-semibold cursor-pointer hover:text-amber-200 shrink-0">Upload Yours</label>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="mt-5 flex items-center gap-3 text-xs text-stone-600 bg-white/90 backdrop-blur px-3.5 py-1.5 rounded-full border border-stone-200/80 shadow-sm">
-                <span id="dimensionCallout">12" × 18" (30.5 × 45.7 cm)</span>
-                <span class="text-stone-300">|</span>
-                <span>Drag photo to adjust framing</span>
-              </div>
-            </div>
-
-            <div class="p-4 sm:px-6 bg-white border-t border-stone-100 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-              <div>
-                <div class="flex justify-between text-xs font-medium text-stone-600 mb-1">
-                  <span>Zoom</span>
-                  <span id="zoomValLabel">100%</span>
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs text-stone-600 bg-white/95 backdrop-blur px-4 py-1.5 rounded-full border border-stone-200/80 shadow-sm">
+                  <span id="dimensionCallout">12" × 18" (30.5 × 45.7 cm)</span>
+                  <span class="text-stone-300 hidden sm:inline">|</span>
+                  <span>Drag photo to adjust framing</span>
                 </div>
-                <input id="zoomSlider" type="range" min="1" max="2.5" step="0.05" value="1" oninput="updateTransformFromSliders()" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer" />
               </div>
-              <div>
-                <div class="flex justify-between text-xs font-medium text-stone-600 mb-1">
-                  <span>Horizontal Pan</span>
-                  <span id="panXValLabel">0px</span>
-                </div>
-                <input id="panXSlider" type="range" min="-150" max="150" step="2" value="0" oninput="updateTransformFromSliders()" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer" />
-              </div>
-              <div>
-                <div class="flex justify-between text-xs font-medium text-stone-600 mb-1">
-                  <span>Vertical Pan</span>
-                  <span id="panYValLabel">0px</span>
-                </div>
-                <input id="panYSlider" type="range" min="-150" max="150" step="2" value="0" oninput="updateTransformFromSliders()" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer" />
-              </div>
-            </div>
-          </div>
 
-          <div id="dpiStatusCard" class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start gap-3">
-              <div id="dpiStatusIcon" class="w-10 h-10 rounded-xl bg-sage/10 text-sage flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 id="dpiStatusTitle" class="text-sm font-semibold text-charcoal">Sample Preview Active — Upload High-Res Photo</h3>
-                  <span id="dpiBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sage/15 text-sage">300 DPI Ready</span>
-                </div>
-                <p id="dpiStatusDesc" class="text-xs text-stone-600 mt-1 leading-relaxed">
-                  Your original file is stored untouched in full resolution without compression for lab-grade printing.
-                </p>
-              </div>
-            </div>
-            <div class="text-left sm:text-right shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-stone-100">
-              <span class="text-[11px] uppercase tracking-wider text-stone-400 block">Estimated Price</span>
-              <span id="priceEstimateDisplay" class="text-xl font-bold text-charcoal">₹1,199</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT: 4-Step Order Builder Form -->
-        <div class="lg:col-span-5 space-y-6">
-
-          <!-- STEP 1 -->
-          <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-sm">
-            <div class="flex items-center gap-2.5 mb-4">
-              <span class="w-7 h-7 rounded-full bg-charcoal text-ivory text-xs font-bold flex items-center justify-center">1</span>
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-charcoal">Choose Frame Moulding &amp; Corner</h2>
-                <p class="text-xs text-stone-500">Hand-finished solid wood &amp; gallery profiles</p>
-              </div>
-            </div>
-            <div id="frameStyleGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-          </div>
-
-          <!-- STEP 2 -->
-          <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-full bg-charcoal text-ivory text-xs font-bold flex items-center justify-center">2</span>
+              <!-- Sliders -->
+              <div class="p-4 sm:px-6 bg-white border-t border-stone-100 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
                 <div>
-                  <h2 class="text-base sm:text-lg font-bold text-charcoal">Orientation &amp; Size</h2>
-                  <p class="text-xs text-stone-500">Standard Indian framing dimensions</p>
+                  <div class="flex justify-between text-xs font-medium text-stone-600 mb-1">
+                    <span>Zoom</span>
+                    <span id="zoomValLabel">100%</span>
+                  </div>
+                  <input id="zoomSlider" type="range" min="1" max="2.5" step="0.05" value="1" oninput="updateTransformFromSliders()" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-medium text-stone-600 mb-1">
+                    <span>Horizontal Pan</span>
+                    <span id="panXValLabel">0px</span>
+                  </div>
+                  <input id="panXSlider" type="range" min="-150" max="150" step="2" value="0" oninput="updateTransformFromSliders()" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-medium text-stone-600 mb-1">
+                    <span>Vertical Pan</span>
+                    <span id="panYValLabel">0px</span>
+                  </div>
+                  <input id="panYSlider" type="range" min="-150" max="150" step="2" value="0" oninput="updateTransformFromSliders()" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer" />
                 </div>
               </div>
+            </div>
 
-              <div class="inline-flex rounded-xl bg-cream p-1 border border-stone-200">
-                <button type="button" id="orientPortraitBtn" onclick="setOrientation('portrait')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-charcoal text-ivory shadow-sm transition">
-                  Portrait
-                </button>
-                <button type="button" id="orientLandscapeBtn" onclick="setOrientation('landscape')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-charcoal transition">
-                  Landscape
-                </button>
+            <!-- Live DPI Guidance & Price Card -->
+            <div id="dpiStatusCard" class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <div id="dpiStatusIcon" class="w-10 h-10 rounded-xl bg-sage/10 text-sage flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 id="dpiStatusTitle" class="text-sm font-bold text-charcoal">Sample Preview Active — Upload High-Res Photo</h3>
+                    <span id="dpiBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sage/15 text-sage">300 DPI Ready</span>
+                  </div>
+                  <p id="dpiStatusDesc" class="text-xs text-stone-600 mt-1 leading-relaxed">
+                    Your original file is stored untouched in full resolution without compression for lab-grade printing.
+                  </p>
+                </div>
+              </div>
+              <div class="text-left sm:text-right shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-stone-100">
+                <span class="text-[11px] uppercase tracking-wider text-stone-400 block">Estimated Price</span>
+                <span id="priceEstimateDisplay" class="text-2xl font-extrabold text-brand">₹1,199</span>
               </div>
             </div>
-            <div id="sizeOptionsGrid" class="grid grid-cols-2 gap-2.5"></div>
           </div>
 
-          <!-- STEP 3 -->
-          <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-sm">
-            <div class="flex items-center gap-2.5 mb-4">
-              <span class="w-7 h-7 rounded-full bg-charcoal text-ivory text-xs font-bold flex items-center justify-center">3</span>
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-charcoal">Upload Original Photo</h2>
-                <p class="text-xs text-stone-500">Lossless upload — zero quality downgrade</p>
+          <!-- RIGHT: 4-Step Order Builder Form -->
+          <div class="lg:col-span-5 space-y-5">
+
+            <!-- STEP 1 -->
+            <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-sm">
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-7 h-7 rounded-full bg-brand text-white text-xs font-bold flex items-center justify-center">1</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-charcoal">Moulding &amp; Corner Style</h3>
+                  <p class="text-xs text-stone-500">Hand-finished solid wood &amp; gallery profiles</p>
+                </div>
               </div>
+              <div id="frameStyleGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
 
-            <label for="photoUploadInput" id="uploadDropzone" class="block border-2 border-dashed border-stone-300 hover:border-bronze rounded-2xl p-5 text-center cursor-pointer bg-cream/40 hover:bg-bronze/[0.04] transition">
-              <input id="photoUploadInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic" class="hidden" onchange="handlePhotoUpload(event)" />
-              <div class="w-11 h-11 rounded-2xl bg-bronze/15 text-bronze flex items-center justify-center mx-auto mb-2.5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-              </div>
-              <p id="uploadFileNameLabel" class="text-sm font-semibold text-charcoal">Tap to select high-resolution photo</p>
-              <p id="uploadFileMetaLabel" class="text-xs text-stone-500 mt-1">Supports JPG, PNG, WebP, HEIC • Up to 35 MB • Original file preserved</p>
-            </label>
-
-            <div class="mt-4 pt-4 border-t border-stone-100 space-y-3">
-              <label class="flex items-start gap-3 cursor-pointer">
-                <input id="retouchCheckbox" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded border-stone-300 text-bronze focus:ring-bronze" />
-                <div>
-                  <span class="text-xs sm:text-sm font-semibold text-charcoal block">Include complimentary color, lighting &amp; skin retouching</span>
-                  <span class="text-[11px] text-stone-500">Our artist balances exposure, sharpness &amp; skin tones before printing.</span>
+            <!-- STEP 2 -->
+            <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-full bg-brand text-white text-xs font-bold flex items-center justify-center">2</span>
+                  <div>
+                    <h3 class="text-base sm:text-lg font-bold text-charcoal">Orientation &amp; Indian Size</h3>
+                    <p class="text-xs text-stone-500">4×6 up to 20×30 with 300 DPI targets</p>
+                  </div>
                 </div>
+
+                <div class="inline-flex rounded-xl bg-cream p-1 border border-stone-200">
+                  <button type="button" id="orientPortraitBtn" onclick="setOrientation('portrait')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-charcoal text-ivory shadow-sm transition">
+                    Portrait
+                  </button>
+                  <button type="button" id="orientLandscapeBtn" onclick="setOrientation('landscape')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-charcoal transition">
+                    Landscape
+                  </button>
+                </div>
+              </div>
+              <div id="sizeOptionsGrid" class="grid grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-sm">
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-7 h-7 rounded-full bg-brand text-white text-xs font-bold flex items-center justify-center">3</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-charcoal">Upload Original Photo</h3>
+                  <p class="text-xs text-stone-500">Lossless upload — zero compression, instant preview</p>
+                </div>
+              </div>
+
+              <input id="photoUploadInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" class="hidden" onchange="handlePhotoUpload(event)" />
+              <label for="photoUploadInput" id="uploadDropzone" class="block border-2 border-dashed border-stone-300 hover:border-brand rounded-2xl p-5 text-center cursor-pointer bg-cream/40 hover:bg-brand/[0.04] transition">
+                <div class="w-11 h-11 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto mb-2.5">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                </div>
+                <p id="uploadFileNameLabel" class="text-sm font-bold text-charcoal">Tap or drag &amp; drop high-resolution photo</p>
+                <p id="uploadFileMetaLabel" class="text-xs text-stone-500 mt-1">Supports JPG, PNG, WebP, HEIC • Up to 35 MB • Original pixels kept untouched</p>
               </label>
+              <button id="changePhotoBtn" type="button" onclick="openPhotoPicker()" class="hidden mt-2.5 w-full py-2 px-4 rounded-xl border border-brand/30 bg-brand/5 hover:bg-brand/10 text-brand text-xs font-bold transition">
+                ↻ Change / Upload Another Photo
+              </button>
+
+              <div class="mt-4 pt-4 border-t border-stone-100 space-y-3">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input id="retouchCheckbox" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded border-stone-300 text-brand focus:ring-brand" />
+                  <div>
+                    <span class="text-xs sm:text-sm font-semibold text-charcoal block">Include complimentary color, lighting &amp; skin retouching</span>
+                    <span class="text-[11px] text-stone-500">Our Delhi artist balances exposure, sharpness &amp; skin tones before printing.</span>
+                  </div>
+                </label>
+
+                <div>
+                  <label for="retouchNotes" class="block text-xs font-medium text-stone-700 mb-1">Retouching or Framing Instructions (Optional)</label>
+                  <textarea id="retouchNotes" rows="2" maxlength="300" placeholder="e.g., Brighten faces slightly, warm wedding tone, or add anniversary date..." class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand bg-ivory/50"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div id="orderDetailsCard" class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-brand text-white text-xs font-bold flex items-center justify-center">4</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-charcoal">Customer Details &amp; WhatsApp Order</h3>
+                  <p class="text-xs text-stone-500">Direct UPI / bank transfer coordination after confirmation</p>
+                </div>
+              </div>
 
               <div>
-                <label for="retouchNotes" class="block text-xs font-medium text-stone-700 mb-1">Retouching or Framing Instructions (Optional)</label>
-                <textarea id="retouchNotes" rows="2" placeholder="e.g., Brighten faces slightly, warm wedding tone, or add anniversary date..." class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-bronze bg-ivory/50"></textarea>
+                <label for="custName" class="block text-xs font-semibold text-stone-700 mb-1">Full Name <span class="text-red-500">*</span></label>
+                <input id="custName" type="text" maxlength="80" autocomplete="name" placeholder="e.g., Aarav Sharma" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand" />
               </div>
-            </div>
-          </div>
 
-          <!-- STEP 4 -->
-          <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-sm space-y-4">
-            <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-full bg-charcoal text-ivory text-xs font-bold flex items-center justify-center">4</span>
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-charcoal">Basic Details</h2>
-                <p class="text-xs text-stone-500">Added to your WhatsApp order message — no online payment</p>
+                <label for="custPhone" class="block text-xs font-semibold text-stone-700 mb-1">Mobile Number (WhatsApp Active) <span class="text-red-500">*</span></label>
+                <div class="flex">
+                  <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-stone-300 bg-cream text-xs font-semibold text-stone-700">+91</span>
+                  <input id="custPhone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="9876543210" class="w-full rounded-r-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand" />
+                </div>
               </div>
-            </div>
 
-            <div>
-              <label for="custName" class="block text-xs font-semibold text-stone-700 mb-1">Full Name <span class="text-red-500">*</span></label>
-              <input id="custName" type="text" placeholder="e.g., Aarav Sharma" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-bronze" />
-            </div>
-
-            <div>
-              <label for="custPhone" class="block text-xs font-semibold text-stone-700 mb-1">Mobile Number (WhatsApp Active) <span class="text-red-500">*</span></label>
-              <div class="flex">
-                <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-stone-300 bg-cream text-xs font-semibold text-stone-700">+91</span>
-                <input id="custPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" class="w-full rounded-r-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-bronze" />
+              <div>
+                <label for="custEmail" class="block text-xs font-semibold text-stone-700 mb-1">Email Address <span class="text-stone-400 font-normal">(Optional)</span></label>
+                <input id="custEmail" type="email" maxlength="100" autocomplete="email" placeholder="aarav@example.com" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand" />
               </div>
-            </div>
 
-            <div>
-              <label for="custEmail" class="block text-xs font-semibold text-stone-700 mb-1">Email Address <span class="text-stone-400 font-normal">(Optional)</span></label>
-              <input id="custEmail" type="email" placeholder="aarav@example.com" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-bronze" />
-            </div>
+              <div>
+                <label for="custAddress" class="block text-xs font-semibold text-stone-700 mb-1">Full Delivery Postal Address &amp; Pincode <span class="text-red-500">*</span></label>
+                <textarea id="custAddress" rows="2" maxlength="300" autocomplete="street-address" placeholder="House/Flat No., Street, Area, City, State - 110032" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand"></textarea>
+              </div>
 
-            <div>
-              <label for="custAddress" class="block text-xs font-semibold text-stone-700 mb-1">Full Delivery Postal Address &amp; Pincode <span class="text-red-500">*</span></label>
-              <textarea id="custAddress" rows="2" placeholder="House/Flat No., Street, Area, City, State - 110032" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-bronze"></textarea>
-            </div>
+              <!-- Payment Coordination Info -->
+              <div class="rounded-2xl bg-cream/70 border border-stone-200/80 p-3.5 text-xs text-stone-700 leading-relaxed">
+                <strong class="text-charcoal block mb-0.5">How Direct Payment Works:</strong>
+                We do not collect online card/UPI payments on this website. Clicking <strong>Order on WhatsApp</strong> generates your Order ID, uploads your untouched photo to our private Drive, logs your order for our studio team, and opens WhatsApp so we can share a retouch proof and UPI/bank transfer details.
+              </div>
 
-            <button id="orderWaBtn" type="button" onclick="openWhatsAppOrder(event)" class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-              <span>Order on WhatsApp</span>
-            </button>
-            <div id="orderStatusBox" class="hidden rounded-xl border px-3.5 py-3 text-xs leading-relaxed break-words"></div>
-            <button type="button" onclick="sharePhotosViaSheet(event)" class="w-full text-xs font-semibold text-stone-600 hover:text-charcoal underline">
-              Or attach photos automatically via Share menu
-            </button>
-            <p class="text-[11px] text-stone-500 leading-relaxed text-center">
-              Upload your photo in Step 3 and fill in your details first. We never take payment on this site.
-              <button type="button" onclick="openPrivacyModal()" class="text-bronze font-semibold underline hover:text-bronzeDark">Privacy &amp; Photo Deletion Policy</button>
-            </p>
+              <button id="orderWaBtn" type="button" onclick="openWhatsAppOrder(event)" class="w-full py-3.5 px-5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>Order on WhatsApp</span>
+              </button>
+
+              <div id="orderStatusBox" class="hidden rounded-xl border px-3.5 py-3 text-xs leading-relaxed break-words"></div>
+
+              <button type="button" onclick="sharePhotosViaSheet(event)" class="w-full text-xs font-semibold text-stone-600 hover:text-charcoal underline">
+                Or attach photos via device Share menu
+              </button>
+              <p class="text-[11px] text-stone-500 leading-relaxed text-center">
+                Your photo is strictly private and auto-deleted 30 days after delivery.
+                <button type="button" onclick="openPrivacyModal()" class="text-brand font-semibold underline hover:text-brandDark">Privacy &amp; Photo Retention Policy</button>
+              </p>
+            </div>
           </div>
-
         </div>
       </div>
     </section>
+
+    <!-- 4. HOW IT WORKS (4-STEP FLOW — Split Editorial Section) -->
+    <section id="how-it-works" class="py-14 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-brand">Simple 4-Step Flow</span>
+              <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mt-1 leading-tight">
+                The Art of Framing — How It Works
+              </h2>
+              <p class="text-sm sm:text-base text-stone-600 mt-2">
+                From your camera roll to your living room wall, every piece is inspected, retouched, printed, and framed by our Delhi craftsmen.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory border border-stone-200/70">
+                <span class="w-8 h-8 rounded-xl bg-brand text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-charcoal">Preview &amp; Select</h3>
+                  <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Choose your frame moulding, corner style, white mat border, and standard Indian size (4×6 to 20×30), then upload your photo.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory border border-stone-200/70">
+                <span class="w-8 h-8 rounded-xl bg-brand text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-charcoal">Retouch &amp; Print</h3>
+                  <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Our team handles careful retouching and high-resolution archival printing directly from your untouched original file.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory border border-stone-200/70">
+                <span class="w-8 h-8 rounded-xl bg-brand text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-charcoal">Direct Confirmation</h3>
+                  <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Confirm details via order submission on WhatsApp with your Order ID, followed by direct UPI or bank transfer payment coordination.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-ivory border border-stone-200/70">
+                <span class="w-8 h-8 rounded-xl bg-brand text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-charcoal">Doorstep Delivery</h3>
+                  <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Corner-protected, bubble-wrapped, and securely packed frames delivered safely to your doorstep across Delhi NCR &amp; India.</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="#studio" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-brand hover:bg-brandDark text-white font-bold text-sm shadow-md transition">
+              <span>Start Framing Your Photo</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-xl border border-stone-200">
+              <img src="assets/gallery-wall.jpg" alt="Gallery wall framing display" class="w-full h-[380px] sm:h-[480px] object-cover" />
+              <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur rounded-2xl p-4 shadow-lg border border-stone-200/80 flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-brand">Delhi Craftsmanship</p>
+                  <p class="text-sm font-bold text-charcoal mt-0.5">Custom Mouldings • Archival Paper • Protective Packaging</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-sage/15 text-sage text-xs font-bold shrink-0">Pan-India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OCCASIONS & STANDARD SIZES SHOWCASE BAND (Heyframes Red 3-Card Band) -->
+    <section id="sizes-guide" class="bg-brand py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-white max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-white/80">Standard Indian Sizes &amp; Occasions</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Built for Weddings, Birthdays &amp; Home Walls</h2>
+          <p class="text-xs sm:text-sm text-white/85 mt-2">Click any collection below to load its most popular size directly inside the Live Frame Studio.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <button type="button" onclick="quickSelectPreset('4x6', 'teak')" class="text-left rounded-2xl overflow-hidden bg-brandDark/90 hover:bg-brandDark text-white border border-white/15 shadow-xl transition group">
+            <div class="h-44 overflow-hidden">
+              <img src="assets/tabletop-gifts.jpg" alt="Birthday and tabletop gift frames" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base">Tabletop &amp; Birthday Gifts</h3>
+                <span class="group-hover:translate-x-1 transition">→</span>
+              </div>
+              <p class="text-xs text-white/85 mt-1.5">4×6, 5×7 &amp; 6×8 in • Ideal for desks, bedside tables &amp; thoughtful birthday gifts (From ₹379).</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="quickSelectPreset('12x18', 'walnut')" class="text-left rounded-2xl overflow-hidden bg-brandDark/90 hover:bg-brandDark text-white border border-white/15 shadow-xl transition group">
+            <div class="h-44 overflow-hidden">
+              <img src="assets/gallery-wall.jpg" alt="Anniversary and home decor wall frames" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base">Anniversaries &amp; Home Decor</h3>
+                <span class="group-hover:translate-x-1 transition">→</span>
+              </div>
+              <p class="text-xs text-white/85 mt-1.5">8×10, 8×12, A4 &amp; 12×18 in • Our bestselling Indian wall sizes for living rooms &amp; corridors.</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="quickSelectPreset('16x24', 'gold')" class="text-left rounded-2xl overflow-hidden bg-white text-charcoal border border-stone-200 shadow-xl transition group">
+            <div class="h-44 overflow-hidden">
+              <img src="assets/hero-wedding.jpg" alt="Grand wedding portrait framing" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base text-brand">Wedding &amp; Grand Centerpieces</h3>
+                <span class="text-brand group-hover:translate-x-1 transition">→</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1.5">16×20, 16×24 &amp; 20×30 in • Statement Royal Gold &amp; Walnut Heritage frames for wedding portraits.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PHOTO QUALITY & LOSSLESS UPLOAD PROMISE -->
+    <section id="quality-promise" class="py-14 sm:py-20 bg-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-5">
+              <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand">Zero Compression Guarantee</span>
+                  <h3 class="font-serif text-2xl font-bold text-charcoal mt-0.5">Live DPI &amp; Pixel Protection</h3>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-sage/15 text-sage flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-2xl bg-sage/10 border border-sage/20 flex items-start gap-3">
+                  <span class="px-2 py-0.5 rounded-full bg-sage text-white text-[11px] font-bold shrink-0">250+ DPI</span>
+                  <p class="text-stone-700"><strong class="text-charcoal">Gallery-Grade Sharpness:</strong> Ideal for crisp macro detail and museum-quality archival prints.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-start gap-3">
+                  <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[11px] font-bold shrink-0">150–249 DPI</span>
+                  <p class="text-stone-700"><strong class="text-charcoal">Crisp Wall Viewing:</strong> Balanced by our retoucher for clean contrast and sharpness.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200/80 flex items-start gap-3">
+                  <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold shrink-0">&lt; 150 DPI</span>
+                  <p class="text-stone-700"><strong class="text-charcoal">Helpful Artist Guidance:</strong> If a low-res photo is picked for a large frame, we alert you live and advise on upscaling or best size before printing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand">Lossless Original Masters</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal leading-tight">
+              Your Original Photo Stays Full-Resolution
+            </h2>
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+              Messaging apps shrink your photos before you even notice. On TheMomentCraft, your uploaded camera or phone file is saved untouched—preserving every pixel, dynamic range, and skin detail for high-resolution printing.
+            </p>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Every order includes a complimentary retouching pass (exposure, color warmth, and blemish cleanup) plus private 30-day post-delivery photo deletion for complete peace of mind.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" onclick="scrollToStudioStep('uploadDropzone')" class="px-6 py-3 rounded-full bg-brand hover:bg-brandDark text-white font-bold text-sm shadow-md transition">
+                Upload Your Full-Res Photo
+              </button>
+              <button type="button" onclick="openPrivacyModal()" class="px-6 py-3 rounded-full border border-stone-300 bg-white hover:bg-stone-50 text-charcoal font-semibold text-sm transition">
+                Read Retention Policy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ==================== STUDIO ADMIN DASHBOARD VIEW ==================== -->
-  <section id="adminView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-200">
+  <section id="adminView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-stone-200">
       <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-charcoal text-ivory text-[11px] font-semibold mb-1.5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-espresso text-white text-[11px] font-semibold mb-2">
           <span>Studio Owner Console</span>
           <span>•</span>
-          <span>Lossless Print Masters</span>
+          <span>Google Sheet + Drive Synced</span>
         </div>
-        <h1 class="font-serif text-3xl font-bold text-charcoal">Frame Orders &amp; Print Fulfillment</h1>
-        <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
-          Download untouched original high-resolution customer photos, check crop/zoom specs, and follow up on WhatsApp for payment.
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Frame Orders &amp; Print Fulfillment</h1>
+        <p class="text-xs sm:text-sm text-stone-600 mt-1">
+          All customer orders from Google Sheets &amp; local browser fallback. Inspect crop/zoom specs, open Drive folders, update status, and follow up on WhatsApp.
         </p>
       </div>
-      <div class="flex items-center gap-2.5">
-        <button type="button" onclick="switchView('studio')" class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs sm:text-sm font-semibold text-charcoal transition">
-          ← Back to Frame Studio
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a id="openOrdersSheetBtn" href="https://drive.google.com/drive/folders/1_XqK83qIRiwQAYlCe7UZLpZvvb0ga2bu" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M10 3v18M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>
+          <span id="openOrdersSheetLabel">Open Orders Google Sheet</span>
+        </a>
+        <button type="button" onclick="loadAndRenderAdminOrders()" class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-xs sm:text-sm font-semibold text-charcoal transition">
+          ↻ Refresh Orders
+        </button>
+        <button type="button" onclick="lockAdminSession()" class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs sm:text-sm font-semibold text-rose-700 transition">
+          Lock &amp; Exit
         </button>
       </div>
     </div>
 
+    <div id="adminSyncBanner" class="mt-4 hidden rounded-2xl border px-4 py-3 text-xs"></div>
     <div id="adminOrdersContainer" class="mt-6 space-y-4"></div>
   </section>
 
-  <!-- Admin PIN Modal -->
-  <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <!-- ==================== FOOTER (Split Dark + Brand Accent, with discreet Studio Admin at bottom) ==================== -->
+  <footer id="contact" class="mt-auto bg-espresso text-stone-300">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Dark Column -->
+      <div class="lg:col-span-8 px-6 sm:px-10 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="space-y-3">
+          <span class="font-serif text-2xl font-bold text-brand block">TheMomentCraft</span>
+          <p class="text-xs text-stone-300 leading-relaxed">
+            Custom photo framing, retouching, and archival prints handcrafted in <strong>New Delhi, India</strong> (<span class="text-white">themomentcraft.in</span>).
+          </p>
+          <p class="text-xs text-stone-400">
+            WhatsApp Studio: <a href="https://wa.me/919953102121" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:underline">+91 99531 02121</a>
+          </p>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <p class="text-white font-bold uppercase tracking-wider text-[11px]">Privacy &amp; Retention</p>
+          <p class="text-stone-400 leading-relaxed">
+            Customer photos stay strictly private inside access-controlled storage and are automatically deleted 30 days after delivery.
+          </p>
+          <button type="button" onclick="openPrivacyModal()" class="text-amber-300 hover:text-amber-200 underline font-semibold">
+            Privacy &amp; DPDPA Policy
+          </button>
+        </div>
+
+        <div class="space-y-2 text-xs flex flex-col items-start">
+          <p class="text-white font-bold uppercase tracking-wider text-[11px]">Explore</p>
+          <a href="#studio" onclick="switchView('studio')" class="hover:text-white transition">Live Frame Studio</a>
+          <a href="#popular-frames" onclick="switchView('studio')" class="hover:text-white transition">Mouldings &amp; Corners</a>
+          <a href="#how-it-works" onclick="switchView('studio')" class="hover:text-white transition">How It Works</a>
+          <a href="#quality-promise" onclick="switchView('studio')" class="hover:text-white transition">Lossless Photo Quality</a>
+
+          <!-- Requirement #1: Studio Admin moved to the bottom footer -->
+          <div class="pt-3 mt-2 border-t border-white/10 w-full">
+            <button id="footerAdminBtn" type="button" onclick="handleAdminToggle()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-medium transition">
+              <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span id="toggleViewLabel">Studio Admin</span>
+              <span id="adminOrderBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-white/15 text-amber-300">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Coral Accent Column -->
+      <div class="lg:col-span-4 bg-brand text-white px-6 sm:px-10 py-12 flex flex-col justify-between gap-5">
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-widest text-white/80">Delhi Framing Concierge</p>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">Ready to Frame Your Photo?</h3>
+          <p class="text-xs text-white/90 leading-relaxed">
+            Have a wedding album photo or custom size question? Message our Delhi team directly on WhatsApp — zero online payment required upfront.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="handleQuickWhatsApp(event)" class="px-5 py-2.5 rounded-full bg-white text-brand hover:bg-ivory font-bold text-xs sm:text-sm shadow-md transition">
+            Order / Chat on WhatsApp
+          </button>
+        </div>
+        <p class="text-[11px] text-white/75">© <span id="footerYear"></span> TheMomentCraft (themomentcraft.in). All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin PIN Modal (PIN verified server-side in Google Apps Script — never hardcoded in HTML) -->
+  <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-charcoal">Studio Admin Access</h3>
-        <button onclick="closeAdminPinModal()" class="text-stone-400 hover:text-charcoal p-1">
+        <button type="button" onclick="closeAdminPinModal()" class="text-stone-400 hover:text-charcoal p-1" aria-label="Close PIN modal">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <p class="text-xs text-stone-600">
-        Enter your studio PIN to inspect local browser orders and download full-resolution customer photos.
+      <p class="text-xs text-stone-600 leading-relaxed">
+        Enter your Studio Admin PIN to load customer orders from Google Sheets and access full-resolution Drive folders.
       </p>
-      <input id="adminPinInput" type="password" maxlength="20" placeholder="Enter Studio PIN" class="w-full rounded-xl border border-stone-300 px-4 py-2.5 text-center text-lg tracking-widest font-bold focus:outline-none focus:border-bronze" />
+      <input id="adminPinInput" type="password" maxlength="32" placeholder="Enter Studio PIN" onkeydown="if(event.key==='Enter')verifyAdminPin()" class="w-full rounded-xl border border-stone-300 px-4 py-2.5 text-center text-lg tracking-widest font-bold focus:outline-none focus:border-brand" />
+      <p id="adminPinError" class="hidden text-xs text-rose-600 font-medium text-center"></p>
       <div class="flex gap-2">
         <button type="button" onclick="closeAdminPinModal()" class="flex-1 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-100">Cancel</button>
-        <button type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-charcoal text-ivory text-xs font-semibold hover:bg-stone-800">Unlock Dashboard</button>
+        <button id="verifyPinBtn" type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold hover:bg-brandDark">Unlock Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Progress & WhatsApp Confirmation Modal -->
+  <div id="orderProgressModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="progressModalTitle" class="font-serif text-2xl font-bold text-charcoal">Preparing Your Order…</h3>
+        <button id="progressModalCloseBtn" type="button" onclick="closeOrderProgressModal()" class="hidden text-stone-400 hover:text-charcoal p-1" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="progressStepsList" class="space-y-2.5 text-xs">
+        <div id="stepCreateOrder" class="p-3 rounded-xl border border-stone-200 bg-ivory flex items-center gap-2.5">
+          <span class="step-dot w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+          <span class="step-text font-medium text-charcoal">Generating Order ID &amp; private Drive folder…</span>
+        </div>
+        <div id="stepUploadPhoto" class="p-3 rounded-xl border border-stone-200 bg-ivory flex items-center gap-2.5">
+          <span class="step-dot w-2.5 h-2.5 rounded-full bg-stone-300 shrink-0"></span>
+          <span class="step-text font-medium text-stone-500">Uploading untouched full-res photo &amp; framed preview…</span>
+        </div>
+        <div id="stepLogSheet" class="p-3 rounded-xl border border-stone-200 bg-ivory flex items-center gap-2.5">
+          <span class="step-dot w-2.5 h-2.5 rounded-full bg-stone-300 shrink-0"></span>
+          <span class="step-text font-medium text-stone-500">Recording order details in Studio Google Sheet…</span>
+        </div>
+      </div>
+
+      <div id="progressSummaryBox" class="hidden rounded-2xl p-3.5 text-xs leading-relaxed border"></div>
+
+      <div id="progressActions" class="hidden space-y-2.5">
+        <a id="progressWaLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <span>Open WhatsApp with Order Details</span>
+        </a>
+        <button id="progressCopyBtn" type="button" onclick="copyLastOrderMessage()" class="w-full py-2.5 px-4 rounded-full border border-stone-300 text-charcoal hover:bg-stone-50 font-semibold text-xs transition">
+          Copy Order Message
+        </button>
       </div>
     </div>
   </div>
 
   <!-- Privacy Modal -->
-  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-stone-200 space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-stone-100 pb-3">
-        <h3 class="font-serif text-2xl font-bold text-charcoal">Privacy &amp; Photo Protection Policy</h3>
-        <button onclick="closePrivacyModal()" class="text-stone-400 hover:text-charcoal p-1">
+        <h3 class="font-serif text-2xl font-bold text-charcoal">Privacy &amp; Photo Retention Policy</h3>
+        <button type="button" onclick="closePrivacyModal()" class="text-stone-400 hover:text-charcoal p-1" aria-label="Close privacy policy">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="text-xs sm:text-sm text-stone-600 space-y-3 leading-relaxed">
-        <p><strong class="text-charcoal">1. Purpose Limitation (DPDPA Compliance):</strong> TheMomentCraft (themomentcraft.in) collects your name, mobile/email, delivery address, and uploaded photo solely to retouch, print, frame, and deliver your custom order.</p>
-        <p><strong class="text-charcoal">2. Private Lossless Storage:</strong> Your original full-resolution photo is stored in private, access-controlled storage—never indexed publicly or shared with third-party advertisers.</p>
-        <p><strong class="text-charcoal">3. Automatic Post-Delivery Deletion:</strong> Print master files are retained for 30 days after delivery (to support reprint requests or transit damage claims) and then permanently purged. You may request immediate deletion anytime via WhatsApp.</p>
-        <p><strong class="text-charcoal">4. Direct Payment Safety:</strong> No card or banking details are collected on themomentcraft.in. Payment is coordinated directly via verified studio WhatsApp/UPI after order confirmation.</p>
+        <p><strong class="text-charcoal">1. Purpose Limitation (DPDPA Compliance):</strong> TheMomentCraft (themomentcraft.in, Delhi) collects your name, mobile/email, delivery address, and uploaded photo strictly to retouch, print, frame, and deliver your custom order.</p>
+        <p><strong class="text-charcoal">2. Private Lossless Storage:</strong> Your original full-resolution photo is saved in a private, access-controlled Google Drive folder—never indexed publicly or shared with advertisers.</p>
+        <p><strong class="text-charcoal">3. Automatic Post-Delivery Deletion:</strong> Print master files are retained for 30 days after delivery (to support reprints or transit-damage replacements) and then permanently deleted. You may request immediate deletion anytime via WhatsApp (+91 99531 02121).</p>
+        <p><strong class="text-charcoal">4. Direct Payment Safety:</strong> No card, netbanking, or UPI credentials are collected on themomentcraft.in. Payment is coordinated directly via verified studio WhatsApp after order confirmation.</p>
       </div>
       <div class="pt-2">
-        <button type="button" onclick="closePrivacyModal()" class="w-full py-2.5 rounded-xl bg-charcoal text-ivory text-xs sm:text-sm font-semibold hover:bg-stone-800">I Understand</button>
+        <button type="button" onclick="closePrivacyModal()" class="w-full py-2.5 rounded-full bg-brand text-white text-xs sm:text-sm font-semibold hover:bg-brandDark">I Understand</button>
       </div>
     </div>
   </div>
-
-  <!-- Footer -->
-  <footer class="mt-16 border-t border-stone-200 bg-cream/60 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-600">
-      <div>
-        <span class="font-serif text-lg font-bold text-charcoal">TheMomentCraft</span>
-        <span class="mx-2 text-stone-300">|</span>
-        <span>themomentcraft.in • Handcrafted Photo Frames for Weddings, Birthdays &amp; Life's Big Moments • Made in India</span>
-      </div>
-      <div class="flex items-center gap-4">
-        <button type="button" onclick="openPrivacyModal()" class="hover:text-charcoal underline">Privacy &amp; DPDPA Policy</button>
-        <button type="button" onclick="openWhatsAppOrder(event)" class="font-semibold text-[#168A41] hover:underline">Order on WhatsApp</button>
-      </div>
-    </div>
-  </footer>
 
   <script>
     // ==================== CONFIGURATION & CATALOG DATA ====================
     const SITE_DOMAIN = 'themomentcraft.in';
     const STUDIO_WHATSAPP_NUMBER = '919953102121';
-    const ADMIN_PIN = 'Moment';
     const DRIVE_UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbwqtGuSKA-08H7_DWL2cSvQqQIyBCA4wTvHsTBm1f3ySDI4PmipMO_7kgpImTPANltbCw/exec';
     const UPLOAD_TOKEN = 'MC-R2lcFgrTKxmaW8bp2KlASn0j8XhwW4vj';
     const MAX_FILE_BYTES = 35 * 1024 * 1024;
+    const ALLOWED_STATUSES = [
+      'Pending Payment',
+      'Paid & Retouching',
+      'Printed & Framed',
+      'Dispatched',
+      'Delivered',
+      'Cancelled',
+    ];
 
     const FRAME_STYLES = [
       {
         id: 'teak',
         name: 'Classic Teak Wood',
         subtitle: 'Warm natural woodgrain & bevel',
+        cornerLabel: 'Clean Mitered Corners',
+        occasion: 'Living Rooms & Family',
         cssClass: 'frame-teak',
         hasCorners: false,
         matBg: '#FAF7F2',
         swatchBg: 'linear-gradient(135deg, #8B5A2B, #5C3515)',
+        sampleImg: 'assets/hero-family.jpg',
         priceMultiplier: 1.0,
       },
       {
         id: 'gold',
         name: 'Royal Antique Gold',
         subtitle: 'Carved gold corner flourishes',
+        cornerLabel: 'Carved Corner Flourishes',
+        occasion: 'Weddings & Anniversaries',
         cssClass: 'frame-gold',
         hasCorners: true,
         matBg: '#FFFDF7',
         swatchBg: 'linear-gradient(135deg, #E5C158, #8A6104)',
+        sampleImg: 'assets/hero-wedding.jpg',
         priceMultiplier: 1.25,
       },
       {
         id: 'black',
         name: 'Modern Matte Black',
         subtitle: 'Sleek minimalist gallery profile',
+        cornerLabel: 'Sharp Gallery Miter',
+        occasion: 'Modern Homes & Gifts',
         cssClass: 'frame-black',
         hasCorners: false,
         matBg: '#FFFFFF',
         swatchBg: 'linear-gradient(135deg, #2C2C2E, #121214)',
+        sampleImg: 'assets/gallery-wall.jpg',
         priceMultiplier: 0.95,
       },
       {
         id: 'ivory',
         name: 'Pearl Ivory White',
         subtitle: 'Clean wedding border & soft mat',
+        cornerLabel: 'Seamless Soft Bevel',
+        occasion: 'Birthdays & Nursery',
         cssClass: 'frame-ivory',
         hasCorners: false,
         matBg: '#F4F1EA',
         swatchBg: 'linear-gradient(135deg, #FFFFFF, #DDD6C8)',
+        sampleImg: 'assets/tabletop-gifts.jpg',
         priceMultiplier: 1.05,
       },
       {
         id: 'walnut',
         name: 'Walnut Heritage',
         subtitle: 'Deep walnut with corner trim',
+        cornerLabel: 'Heritage Corner Trim',
+        occasion: 'Portraits & Heritage',
         cssClass: 'frame-walnut',
         hasCorners: true,
         matBg: '#FAF6EE',
         swatchBg: 'linear-gradient(135deg, #593D2B, #24160D)',
+        sampleImg: 'assets/hero-wedding.jpg',
         priceMultiplier: 1.15,
       },
     ];
@@ -581,16 +1031,42 @@
       selectedStyleId: 'teak',
       selectedSizeId: '12x18',
       orientation: 'portrait',
+      whiteBorder: true,
       zoom: 1,
       panX: 0,
       panY: 0,
       uploadedFile: null,
+      previewObjectUrl: '',
+      uploadSequence: 0,
       imageNaturalWidth: 1200,
       imageNaturalHeight: 1800,
-      adminUnlocked: false,
+      adminPin: '',
+      adminSheetUrl: '',
+      lastOrderMessage: '',
     };
 
-    // ==================== INDEXEDDB ====================
+    // ==================== SECURITY HELPERS ====================
+    function escapeHtml(str) {
+      return String(str === undefined || str === null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeExternalUrl(url, allowedHosts) {
+      try {
+        const parsed = new URL(String(url || '').trim());
+        if (parsed.protocol !== 'https:') return '';
+        if (allowedHosts && !allowedHosts.includes(parsed.hostname)) return '';
+        return parsed.toString();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    // ==================== INDEXEDDB (LOCAL ORDER FALLBACK & BLOB CACHE) ====================
     const DB_NAME = 'TheMomentCraftLosslessDB';
     const STORE_NAME = 'orders';
 
@@ -630,16 +1106,56 @@
 
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+      renderPopularShowcase();
       renderFrameStyleOptions();
       renderSizeOptions();
+      updateWhiteBorderUI();
       updateLivePreview();
       setupDragToPan();
+      setupUploadDropzoneDrag();
       const frameStage = document.getElementById('liveFrameOuter');
       ['contextmenu', 'dragstart'].forEach((evt) => frameStage.addEventListener(evt, (e) => e.preventDefault()));
       await refreshAdminOrderCount();
     });
 
-    // ==================== RENDER FRAME STYLES & SIZES ====================
+    function computeEstimatedPrice(sz, style) {
+      return Math.round((sz.basePrice * style.priceMultiplier) / 10) * 10 - 1;
+    }
+
+    // ==================== RENDER SHOWCASE, MOULDINGS & SIZES ====================
+    function renderPopularShowcase() {
+      const grid = document.getElementById('popularShowcaseGrid');
+      const base4x6 = FRAME_SIZES[0];
+      grid.innerHTML = FRAME_STYLES.map((style) => {
+        const startPrice = computeEstimatedPrice(base4x6, style);
+        return `
+          <div class="rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="gallery-wall-bg p-5 flex items-center justify-center h-44">
+              <div class="${style.cssClass} p-2 rounded-[3px] w-28 h-36 relative">
+                ${style.hasCorners ? '<span class="absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-amber-200/90"></span><span class="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-amber-200/90"></span>' : ''}
+                <div class="w-full h-full bg-white p-1">
+                  <img src="${style.sampleImg}" alt="${escapeHtml(style.name)}" class="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm font-bold text-charcoal leading-snug">${escapeHtml(style.name)}</h3>
+                  <span class="text-xs font-extrabold text-brand shrink-0">₹${startPrice}+</span>
+                </div>
+                <p class="text-[11px] text-stone-500 mt-1">${escapeHtml(style.cornerLabel)} • ${escapeHtml(style.occasion)}</p>
+              </div>
+              <button type="button" onclick="quickSelectPreset(null, '${style.id}')" class="w-full py-2 rounded-full border border-brand/30 text-brand hover:bg-brand hover:text-white text-xs font-bold transition">
+                Try in Live Studio →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderFrameStyleOptions() {
       const grid = document.getElementById('frameStyleGrid');
       grid.innerHTML = FRAME_STYLES.map((style) => {
@@ -650,7 +1166,7 @@
             onclick="selectFrameStyle('${style.id}')"
             class="text-left p-3 rounded-2xl border transition flex items-center gap-3 ${
               active
-                ? 'border-bronze bg-bronze/[0.07] ring-1 ring-bronze'
+                ? 'border-brand bg-brand/[0.06] ring-1 ring-brand'
                 : 'border-stone-200 hover:border-stone-300 bg-ivory/40'
             }"
           >
@@ -658,8 +1174,8 @@
               ${style.hasCorners ? '<span class="absolute top-0.5 left-0.5 w-2.5 h-2.5 border-t-2 border-l-2 border-amber-200/80"></span><span class="absolute bottom-0.5 right-0.5 w-2.5 h-2.5 border-b-2 border-r-2 border-amber-200/80"></span>' : ''}
             </div>
             <div class="min-w-0">
-              <div class="text-xs sm:text-sm font-bold text-charcoal truncate">${style.name}</div>
-              <div class="text-[11px] text-stone-500 truncate">${style.subtitle}</div>
+              <div class="text-xs sm:text-sm font-bold text-charcoal truncate">${escapeHtml(style.name)}</div>
+              <div class="text-[11px] text-stone-500 truncate">${escapeHtml(style.subtitle)}</div>
             </div>
           </button>
         `;
@@ -674,7 +1190,7 @@
         const active = sz.id === state.selectedSizeId;
         const w = state.orientation === 'portrait' ? sz.w : sz.h;
         const h = state.orientation === 'portrait' ? sz.h : sz.w;
-        const estPrice = Math.round((sz.basePrice * currentStyle.priceMultiplier) / 10) * 10 - 1;
+        const estPrice = computeEstimatedPrice(sz, currentStyle);
 
         return `
           <button
@@ -682,24 +1198,41 @@
             onclick="selectFrameSize('${sz.id}')"
             class="text-left p-3 rounded-2xl border transition ${
               active
-                ? 'border-bronze bg-bronze/[0.07] ring-1 ring-bronze'
+                ? 'border-brand bg-brand/[0.06] ring-1 ring-brand'
                 : 'border-stone-200 hover:border-stone-300 bg-ivory/40'
             }"
           >
             <div class="flex items-center justify-between gap-1">
               <span class="text-xs sm:text-sm font-bold text-charcoal">${w} × ${h} in</span>
-              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-stone-200/70 text-stone-700">${sz.tag}</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-stone-200/70 text-stone-700">${escapeHtml(sz.tag)}</span>
             </div>
             <div class="flex items-center justify-between mt-1 text-[11px] text-stone-500">
               <span>${Math.round(w * 300)}×${Math.round(h * 300)} px</span>
-              <span class="font-semibold text-charcoal">₹${estPrice}</span>
+              <span class="font-bold text-charcoal">₹${estPrice}</span>
             </div>
           </button>
         `;
       }).join('');
     }
 
-    // ==================== SELECTION HANDLERS ====================
+    // ==================== SELECTION & WHITE BORDER HANDLERS ====================
+    function quickSelectPreset(sizeId, styleId) {
+      if (styleId) state.selectedStyleId = styleId;
+      if (sizeId) state.selectedSizeId = sizeId;
+      renderFrameStyleOptions();
+      renderSizeOptions();
+      updateLivePreview();
+      document.getElementById('studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function scrollToStudioStep(elementId) {
+      switchView('studio');
+      setTimeout(() => {
+        const el = document.getElementById(elementId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
     function selectFrameStyle(styleId) {
       state.selectedStyleId = styleId;
       renderFrameStyleOptions();
@@ -728,6 +1261,30 @@
       updateLivePreview();
     }
 
+    function toggleWhiteBorder() {
+      state.whiteBorder = !state.whiteBorder;
+      updateWhiteBorderUI();
+      updateLivePreview();
+    }
+
+    function updateWhiteBorderUI() {
+      const btn = document.getElementById('whiteBorderToggleBtn');
+      const label = document.getElementById('whiteBorderBtnLabel');
+      const matEl = document.getElementById('liveFrameMat');
+      if (!btn || !label || !matEl) return;
+
+      btn.setAttribute('aria-pressed', state.whiteBorder ? 'true' : 'false');
+      if (state.whiteBorder) {
+        label.textContent = 'White Border: On';
+        btn.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-brand/30 bg-brand/10 text-brand hover:bg-brand/15 transition';
+        matEl.className = 'w-full h-full bg-[#FAF7F2] p-2.5 sm:p-3.5 shadow-inner transition-all duration-300';
+      } else {
+        label.textContent = 'White Border: Off';
+        btn.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-700 hover:bg-stone-100 transition';
+        matEl.className = 'w-full h-full bg-transparent p-0 shadow-inner transition-all duration-300';
+      }
+    }
+
     // ==================== LIVE PREVIEW & DPI CALCULATOR ====================
     function updateLivePreview() {
       const style = FRAME_STYLES.find((s) => s.id === state.selectedStyleId);
@@ -745,7 +1302,7 @@
       cornerOverlay.style.opacity = style.hasCorners ? '1' : '0';
 
       const matEl = document.getElementById('liveFrameMat');
-      matEl.style.backgroundColor = style.matBg;
+      matEl.style.backgroundColor = state.whiteBorder ? style.matBg : 'transparent';
 
       const ratio = inchW / inchH;
       const maxBox = window.innerWidth < 640 ? 290 : 390;
@@ -764,10 +1321,10 @@
       document.getElementById('previewBadgeSpecs').textContent = `${style.name} • ${inchW}×${inchH} in (${orientCap})`;
       document.getElementById('dimensionCallout').textContent = `${inchW}" × ${inchH}" (${cmW} × ${cmH} cm) • Ideal: ${Math.round(inchW * 300)}×${Math.round(inchH * 300)} px`;
 
-      const estPrice = Math.round((sz.basePrice * style.priceMultiplier) / 10) * 10 - 1;
+      const estPrice = computeEstimatedPrice(sz, style);
       document.getElementById('priceEstimateDisplay').textContent = `₹${estPrice.toLocaleString('en-IN')}`;
 
-      fitPreviewImage();
+      requestAnimationFrame(() => fitPreviewImage());
       updatePrintDpiStatus(inchW, inchH);
     }
 
@@ -805,8 +1362,8 @@
       if (!state.uploadedFile) {
         titleEl.textContent = 'Sample Preview Active — Upload Your High-Res Photo';
         badgeEl.textContent = 'Lossless Storage';
-        badgeEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-bronze/15 text-bronze';
-        iconEl.className = 'w-10 h-10 rounded-xl bg-bronze/15 text-bronze flex items-center justify-center shrink-0 mt-0.5';
+        badgeEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand/10 text-brand';
+        iconEl.className = 'w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center shrink-0 mt-0.5';
         descEl.textContent = 'Select your original camera/phone file in Step 3. We save the exact unedited file without re-compressing.';
         return;
       }
@@ -833,39 +1390,116 @@
       }
     }
 
-    // ==================== LOSSLESS PHOTO UPLOAD HANDLER ====================
-    function handlePhotoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+    // ==================== LOSSLESS PHOTO UPLOAD HANDLER (FIXED 1ST-TRY UPDATE) ====================
+    function setupUploadDropzoneDrag() {
+      const dropzone = document.getElementById('uploadDropzone');
+      if (!dropzone) return;
 
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('border-brand', 'bg-brand/[0.06]');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-brand', 'bg-brand/[0.06]');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) processSelectedPhotoFile(file);
+      });
+    }
+
+    function openPhotoPicker() {
+      const input = document.getElementById('photoUploadInput');
+      if (!input) return;
+      input.value = '';
+      input.click();
+    }
+
+    function handlePhotoUpload(event) {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      // Clear input value after grabbing the File reference so picking the same or a new file always triggers onchange
+      input.value = '';
+      processSelectedPhotoFile(file);
+    }
+
+    function processSelectedPhotoFile(file) {
       if (file.size > MAX_FILE_BYTES) {
         showToast('File Too Large', 'Please choose an image under 35 MB so it uploads cleanly to Google Drive.');
-        event.target.value = '';
         return;
       }
 
+      const validExt = /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name || '');
+      if (file.type && !/^image\//i.test(file.type) && !validExt) {
+        showToast('Unsupported File', 'Please select a JPG, PNG, WebP, GIF, or HEIC image.');
+        return;
+      }
+
+      const seq = ++state.uploadSequence;
       state.uploadedFile = file;
 
       const fileMb = (file.size / (1024 * 1024)).toFixed(2);
       document.getElementById('uploadFileNameLabel').textContent = `✓ ${file.name}`;
-      document.getElementById('uploadFileMetaLabel').textContent = `Original Master Ready (${fileMb} MB • ${file.type || 'Raw Image'}) — Original Quality`;
+      document.getElementById('uploadFileMetaLabel').textContent = `Original Master Ready (${fileMb} MB • ${file.type || 'Original Photo'}) — Updating Preview…`;
       document.getElementById('sampleBadgeOverlay').classList.add('hidden');
+      document.getElementById('changePhotoBtn').classList.remove('hidden');
 
+      const oldUrl = state.previewObjectUrl;
       const objectUrl = URL.createObjectURL(file);
+      state.previewObjectUrl = objectUrl;
+
       const previewImg = document.getElementById('previewPhotoImg');
+      const fallbackEl = document.getElementById('heicPreviewFallback');
+      if (fallbackEl) fallbackEl.classList.add('hidden');
+      previewImg.classList.remove('hidden');
+
       previewImg.onload = () => {
-        state.imageNaturalWidth = previewImg.naturalWidth || 1600;
-        state.imageNaturalHeight = previewImg.naturalHeight || 2400;
+        if (seq !== state.uploadSequence) {
+          URL.revokeObjectURL(objectUrl);
+          return;
+        }
+        if (oldUrl && oldUrl !== objectUrl) {
+          URL.revokeObjectURL(oldUrl);
+        }
+        const w = previewImg.naturalWidth || 1600;
+        const h = previewImg.naturalHeight || 2400;
+        state.imageNaturalWidth = w;
+        state.imageNaturalHeight = h;
+        document.getElementById('uploadFileMetaLabel').textContent = `Original Master Ready (${fileMb} MB • ${w}×${h} px) — Lossless Quality`;
         resetPhotoTransform();
         updateLivePreview();
-        showToast('High-Res Photo Loaded', `${file.name} (${state.imageNaturalWidth}×${state.imageNaturalHeight} px) attached at 100% original quality.`);
+        showToast('High-Res Photo Loaded', `${file.name} (${w}×${h} px) is active in your frame preview at 100% original quality.`);
       };
+
       previewImg.onerror = () => {
+        if (seq !== state.uploadSequence) {
+          URL.revokeObjectURL(objectUrl);
+          return;
+        }
+        if (oldUrl && oldUrl !== objectUrl) {
+          URL.revokeObjectURL(oldUrl);
+        }
+        // e.g. HEIC on browsers that don't render HEIC natively
+        previewImg.classList.add('hidden');
+        if (fallbackEl) {
+          fallbackEl.classList.remove('hidden');
+          document.getElementById('heicFileNameHint').textContent = `${file.name} (${fileMb} MB)`;
+        }
         state.imageNaturalWidth = 3000;
         state.imageNaturalHeight = 4000;
+        document.getElementById('uploadFileMetaLabel').textContent = `Original Master Attached (${fileMb} MB • HEIC/Raw) — Full file will upload to Drive`;
         updateLivePreview();
         showToast('Original File Attached', `${file.name} (${fileMb} MB) saved untouched for studio retouching & print.`);
       };
+
       previewImg.src = objectUrl;
     }
 
@@ -914,9 +1548,7 @@
         updateTransformFromSliders();
       };
 
-      const onEnd = () => {
-        isDragging = false;
-      };
+      const onEnd = () => { isDragging = false; };
 
       viewport.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
       window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
@@ -931,7 +1563,7 @@
       viewport.addEventListener('touchend', onEnd);
     }
 
-    // ==================== FRAMED PREVIEW GENERATOR & DRIVE UPLOAD ====================
+    // ==================== FRAMED PREVIEW GENERATOR & BACKEND API ====================
     const FRAME_CANVAS_COLORS = {
       teak: ['#8B5A2B', '#5C3515', '#9C6635'],
       gold: ['#E5C158', '#8A6104', '#F3D97E'],
@@ -962,7 +1594,7 @@
           canvas.width = W + pad * 2;
           canvas.height = H + pad * 2;
           const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#F4F0E8';
+          ctx.fillStyle = '#F6F2EB';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
           const c = FRAME_CANVAS_COLORS[style.id] || FRAME_CANVAS_COLORS.teak;
@@ -976,11 +1608,13 @@
           ctx.fillRect(pad, pad, W, H);
           ctx.restore();
 
-          const matEl = document.getElementById('liveFrameMat');
-          const matLeft = Math.round((matEl.getBoundingClientRect().left - outer.getBoundingClientRect().left) * scale);
-          const matTop = Math.round((matEl.getBoundingClientRect().top - outer.getBoundingClientRect().top) * scale);
-          ctx.fillStyle = style.matBg;
-          ctx.fillRect(pad + matLeft, pad + matTop, Math.round(matEl.clientWidth * scale), Math.round(matEl.clientHeight * scale));
+          if (state.whiteBorder) {
+            const matEl = document.getElementById('liveFrameMat');
+            const matLeft = Math.round((matEl.getBoundingClientRect().left - outer.getBoundingClientRect().left) * scale);
+            const matTop = Math.round((matEl.getBoundingClientRect().top - outer.getBoundingClientRect().top) * scale);
+            ctx.fillStyle = style.matBg;
+            ctx.fillRect(pad + matLeft, pad + matTop, Math.round(matEl.clientWidth * scale), Math.round(matEl.clientHeight * scale));
+          }
 
           const imgRatio = img.naturalWidth / img.naturalHeight;
           let dw, dh;
@@ -1005,19 +1639,10 @@
       });
     }
 
-    function downloadFile(file) {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(file);
-      a.download = file.name;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
     function getCustomerDetails() {
       return {
         name: document.getElementById('custName').value.trim(),
-        phone: document.getElementById('custPhone').value.trim(),
+        phone: document.getElementById('custPhone').value.replace(/[^0-9]/g, '').slice(-10),
         email: document.getElementById('custEmail').value.trim(),
         address: document.getElementById('custAddress').value.trim(),
       };
@@ -1034,7 +1659,7 @@
       const sz = FRAME_SIZES.find((s) => s.id === state.selectedSizeId);
       const inchW = state.orientation === 'portrait' ? sz.w : sz.h;
       const inchH = state.orientation === 'portrait' ? sz.h : sz.w;
-      const estPrice = Math.round((sz.basePrice * style.priceMultiplier) / 10) * 10 - 1;
+      const estPrice = computeEstimatedPrice(sz, style);
       const notes = document.getElementById('retouchNotes').value.trim();
       const retouch = document.getElementById('retouchCheckbox').checked ? 'Yes' : 'No';
 
@@ -1042,17 +1667,18 @@
         `Hello TheMomentCraft (${SITE_DOMAIN})! I'd like to order a custom photo frame:`,
         orderId ? `• Order ID: ${orderId}` : '',
         `• Moulding: ${style.name}`,
+        `• White Mat Border: ${state.whiteBorder ? 'Yes' : 'No (Full Bleed)'}`,
         `• Size: ${inchW} × ${inchH} in (${state.orientation})`,
         `• Retouching: ${retouch}${notes ? ' (' + notes + ')' : ''}`,
         `• Estimated Price: ₹${estPrice}`,
-        photoLink ? `• Drive Folder (Original + Preview): ${photoLink}` : `I will share my high-res photo here for retouching & framing.`,
+        photoLink ? `• Drive Folder (Original + Preview): ${photoLink}` : `• Photo: Uploaded locally (will attach on WhatsApp)`,
         ``,
-        `From`,
-        `Full Name: ${c.name}`,
-        `Mobile Number (WhatsApp Active): +91 ${c.phone}`,
-        `Email Address (Optional): ${c.email || '-'}`,
-        `Full Delivery Postal Address & Pincode: ${c.address}`,
-      ].filter((line, i, arr) => line !== '' || (arr[i - 1] !== undefined && arr[i - 1] !== '' && i > 0 && arr[i + 1] === 'From')).join('\n');
+        `Customer Details:`,
+        `Name: ${c.name}`,
+        `Mobile: +91 ${c.phone}`,
+        `Email: ${c.email || '-'}`,
+        `Delivery Address: ${c.address}`,
+      ].filter((line, i, arr) => line !== '' || (arr[i - 1] !== undefined && arr[i - 1] !== '' && i > 0 && arr[i + 1] === 'Customer Details:')).join('\n');
     }
 
     function fileToBase64(file) {
@@ -1068,7 +1694,7 @@
       });
     }
 
-    async function postToDrive(payload) {
+    async function postToAppsScript(payload) {
       const res = await fetch(DRIVE_UPLOAD_URL, {
         method: 'POST',
         redirect: 'follow',
@@ -1080,24 +1706,71 @@
       try {
         json = JSON.parse(text);
       } catch (e) {
-        throw new Error('Apps Script returned HTML instead of JSON. Re-deploy as a New version with "Who has access: Anyone".');
+        throw new Error('Apps Script returned HTML instead of JSON. Paste the updated google-apps-script.gs and Deploy > Manage deployments > New version (Anyone).');
       }
-      if (!json.ok) throw new Error(json.error || 'Drive request failed');
+      if (!json.ok) throw new Error(json.error || 'Apps Script request failed');
       return json;
     }
 
-    function createDriveOrder(customer) {
-      return postToDrive({ action: 'newOrder', customer });
+    function setProgressStepState(stepId, status, labelText) {
+      const el = document.getElementById(stepId);
+      if (!el) return;
+      const dot = el.querySelector('.step-dot');
+      const txt = el.querySelector('.step-text');
+      if (labelText) txt.textContent = labelText;
+
+      if (status === 'active') {
+        dot.className = 'step-dot w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0';
+        txt.className = 'step-text font-semibold text-charcoal';
+      } else if (status === 'done') {
+        dot.className = 'step-dot w-2.5 h-2.5 rounded-full bg-sage shrink-0';
+        txt.className = 'step-text font-semibold text-sage';
+      } else if (status === 'error') {
+        dot.className = 'step-dot w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0';
+        txt.className = 'step-text font-semibold text-rose-700';
+      } else {
+        dot.className = 'step-dot w-2.5 h-2.5 rounded-full bg-stone-300 shrink-0';
+        txt.className = 'step-text font-medium text-stone-500';
+      }
     }
 
-    async function uploadToDrive(file, folderId) {
-      return postToDrive({
-        action: 'upload',
-        folderId,
-        fileName: file.name,
-        mime: file.type || 'image/jpeg',
-        data: await fileToBase64(file),
-      });
+    function openOrderProgressModal() {
+      document.getElementById('progressModalTitle').textContent = 'Preparing Your Order…';
+      document.getElementById('progressModalCloseBtn').classList.add('hidden');
+      document.getElementById('progressSummaryBox').classList.add('hidden');
+      document.getElementById('progressActions').classList.add('hidden');
+      setProgressStepState('stepCreateOrder', 'active', 'Generating Order ID & private Drive folder…');
+      setProgressStepState('stepUploadPhoto', 'pending', 'Uploading untouched full-res photo & framed preview…');
+      setProgressStepState('stepLogSheet', 'pending', 'Recording order details in Studio Google Sheet…');
+      document.getElementById('orderProgressModal').classList.remove('hidden');
+    }
+
+    function closeOrderProgressModal() {
+      document.getElementById('orderProgressModal').classList.add('hidden');
+    }
+
+    function copyLastOrderMessage() {
+      if (!state.lastOrderMessage) return;
+      navigator.clipboard.writeText(state.lastOrderMessage).then(() => {
+        showToast('Copied', 'Order message copied. Paste it in WhatsApp if needed.');
+      }).catch(() => {});
+    }
+
+    function handleQuickWhatsApp(event) {
+      if (event) event.preventDefault();
+      switchView('studio');
+      if (state.uploadedFile) {
+        const c = getCustomerDetails();
+        if (c.name && /^[0-9]{10}$/.test(c.phone) && c.address) {
+          openWhatsAppOrder(event);
+          return;
+        }
+        scrollToStudioStep('orderDetailsCard');
+        showToast('Almost Ready', 'Complete Step 4 customer details and tap Order on WhatsApp.');
+      } else {
+        scrollToStudioStep('uploadDropzone');
+        showToast('Upload Your Photo First', 'Upload your photo in Step 3 so we can generate an Order ID and save it to Drive.');
+      }
     }
 
     async function openWhatsAppOrder(event) {
@@ -1105,93 +1778,194 @@
 
       if (!state.uploadedFile) {
         showToast('Upload Your Photo', 'Please upload the photo you want framed in Step 3 before ordering on WhatsApp.');
-        document.getElementById('uploadDropzone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        scrollToStudioStep('uploadDropzone');
         return;
       }
 
-      const baseMsg = buildOrderMessage();
-      if (!baseMsg) return;
+      const validCheckMsg = buildOrderMessage();
+      if (!validCheckMsg) return;
 
-      const waTab = window.open('about:blank', '_blank');
       const btn = document.getElementById('orderWaBtn');
       const btnLabel = btn ? btn.querySelector('span') : null;
       const oldLabel = btnLabel ? btnLabel.textContent : '';
       if (btn) { btn.disabled = true; btn.classList.add('opacity-70'); }
       if (btnLabel) btnLabel.textContent = 'Generating Order ID & Uploading…';
 
-      let photoLink = '';
-      let orderId = '';
-      let uploadOk = false;
-      let uploadError = '';
       const statusBox = document.getElementById('orderStatusBox');
       if (statusBox) statusBox.className = 'hidden';
-      const framedFile = await buildFramedPreviewFile();
+
+      openOrderProgressModal();
+
       const c = getCustomerDetails();
+      const style = FRAME_STYLES.find((s) => s.id === state.selectedStyleId);
+      const sz = FRAME_SIZES.find((s) => s.id === state.selectedSizeId);
+      const inchW = state.orientation === 'portrait' ? sz.w : sz.h;
+      const inchH = state.orientation === 'portrait' ? sz.h : sz.w;
+      const estPrice = computeEstimatedPrice(sz, style);
+      const retouchIncluded = document.getElementById('retouchCheckbox').checked;
+      const retouchNotes = document.getElementById('retouchNotes').value.trim() || 'None';
+      const cropSpecsText = `Zoom ${state.zoom}x, X ${state.panX}px, Y ${state.panY}px`;
+      const fileSizeMB = (state.uploadedFile.size / (1024 * 1024)).toFixed(2);
+      const dimensions = `${state.imageNaturalWidth}×${state.imageNaturalHeight} px`;
+
+      const framedFile = await buildFramedPreviewFile();
+
+      let orderId = '';
+      let folderUrl = '';
+      let originalFileUrl = '';
+      let previewFileUrl = '';
+      let uploadOk = false;
+      let sheetOk = false;
+      let errorMsg = '';
 
       try {
-        const order = await createDriveOrder(c.name);
-        orderId = order.orderId;
-        photoLink = order.folderUrl;
+        // Step 1: Create sequential Order ID & Drive folder
+        const orderRes = await postToAppsScript({ action: 'newOrder', customer: c.name });
+        orderId = orderRes.orderId;
+        folderUrl = orderRes.folderUrl;
+        setProgressStepState('stepCreateOrder', 'done', `Order ${orderId} & Drive folder created`);
+
+        // Step 2: Upload untouched original photo + framed preview
+        setProgressStepState('stepUploadPhoto', 'active', 'Uploading original full-res photo to Google Drive…');
         const originalCopy = new File([state.uploadedFile], `original-${state.uploadedFile.name}`, {
           type: state.uploadedFile.type || 'image/jpeg',
         });
-        await uploadToDrive(originalCopy, order.folderId);
-        if (framedFile) await uploadToDrive(framedFile, order.folderId);
+        const origUpload = await postToAppsScript({
+          action: 'upload',
+          folderId: orderRes.folderId,
+          fileName: originalCopy.name,
+          mime: originalCopy.type || 'image/jpeg',
+          data: await fileToBase64(originalCopy),
+        });
+        originalFileUrl = origUpload.fileUrl || '';
+
+        if (framedFile) {
+          setProgressStepState('stepUploadPhoto', 'active', 'Uploading live framed preview…');
+          const prevUpload = await postToAppsScript({
+            action: 'upload',
+            folderId: orderRes.folderId,
+            fileName: framedFile.name,
+            mime: 'image/png',
+            data: await fileToBase64(framedFile),
+          });
+          previewFileUrl = prevUpload.fileUrl || '';
+        }
         uploadOk = true;
+        setProgressStepState('stepUploadPhoto', 'done', 'Original photo & framed preview saved to Drive');
+
+        // Step 3: Save order details to Google Sheet
+        setProgressStepState('stepLogSheet', 'active', 'Saving order details to Orders Google Sheet…');
+        await postToAppsScript({
+          action: 'saveOrder',
+          orderId,
+          paymentStatus: 'Pending Payment',
+          customerName: c.name,
+          customerPhone: c.phone,
+          customerEmail: c.email || '-',
+          customerAddress: c.address,
+          frameStyle: style.name,
+          whiteBorder: state.whiteBorder,
+          frameSize: `${inchW}×${inchH} in`,
+          orientation: state.orientation,
+          estimatedPrice: estPrice,
+          cropSpecs: cropSpecsText,
+          retouchingIncluded: retouchIncluded,
+          retouchingNotes: retouchNotes,
+          fileName: state.uploadedFile.name,
+          dimensions,
+          fileSizeMB,
+          folderUrl,
+          originalFileUrl,
+          previewFileUrl,
+        });
+        sheetOk = true;
+        setProgressStepState('stepLogSheet', 'done', 'Order logged in Studio Google Sheet');
       } catch (err) {
-        console.error('Drive upload failed:', err);
-        uploadError = (err && err.message === 'Failed to fetch')
-          ? 'Could not reach the Google Apps Script Web App. Ensure "Execute as: Me" and "Who has access: Anyone" are set on a New deployment version.'
+        console.error('Order backend error:', err);
+        errorMsg = (err && err.message === 'Failed to fetch')
+          ? 'Could not reach Google Apps Script. Make sure the latest google-apps-script.gs is deployed as a New version with "Execute as: Me" and "Who has access: Anyone".'
           : (err && err.message ? err.message : 'Unknown upload error.');
+
+        if (!orderId) {
+          setProgressStepState('stepCreateOrder', 'error', 'Drive/Apps Script error — using local Order ID');
+          setProgressStepState('stepUploadPhoto', 'error', 'Photo could not upload to Drive automatically');
+        } else if (!uploadOk) {
+          setProgressStepState('stepUploadPhoto', 'error', 'Photo upload failed');
+        }
+        if (!sheetOk) {
+          setProgressStepState('stepLogSheet', 'error', 'Google Sheet sync skipped');
+        }
       }
 
       if (btn) { btn.disabled = false; btn.classList.remove('opacity-70'); }
       if (btnLabel) btnLabel.textContent = oldLabel;
 
       const finalOrderId = orderId || ('MC-LOCAL-' + Date.now().toString().slice(-5));
-      const style = FRAME_STYLES.find((s) => s.id === state.selectedStyleId);
-      const sz = FRAME_SIZES.find((s) => s.id === state.selectedSizeId);
-      const inchW = state.orientation === 'portrait' ? sz.w : sz.h;
-      const inchH = state.orientation === 'portrait' ? sz.h : sz.w;
-      const estPrice = Math.round((sz.basePrice * style.priceMultiplier) / 10) * 10 - 1;
 
-      await saveOrderToDB({
-        orderId: finalOrderId,
-        createdAt: new Date().toLocaleString('en-IN'),
-        paymentStatus: uploadOk ? 'Uploaded to Drive • Pending Payment' : 'Local Only • Pending Payment',
-        customer: { ...c, verifiedVia: 'WhatsApp' },
-        frameStyle: style.name,
-        frameSize: `${inchW}×${inchH} in`,
-        orientation: state.orientation,
-        estimatedPrice: estPrice,
-        cropSpecs: { zoom: state.zoom + 'x', panX: state.panX + 'px', panY: state.panY + 'px' },
-        retouchingIncluded: document.getElementById('retouchCheckbox').checked,
-        retouchingNotes: document.getElementById('retouchNotes').value.trim() || 'None',
-        photoMeta: {
-          fileName: state.uploadedFile.name,
-          dimensions: `${state.imageNaturalWidth}×${state.imageNaturalHeight} px`,
-          fileSizeMB: (state.uploadedFile.size / (1024 * 1024)).toFixed(2),
-        },
-        originalFileBlob: state.uploadedFile,
-      });
-      await refreshAdminOrderCount();
+      // Always save to local IndexedDB as fallback + full-res local blob cache
+      try {
+        await saveOrderToDB({
+          orderId: finalOrderId,
+          createdAt: new Date().toLocaleString('en-IN'),
+          paymentStatus: uploadOk ? 'Pending Payment' : 'Local Only • Pending Payment',
+          customer: { ...c, verifiedVia: 'WhatsApp' },
+          frameStyle: style.name,
+          whiteBorder: state.whiteBorder ? 'Yes (White Mat)' : 'No (Full Bleed)',
+          frameSize: `${inchW}×${inchH} in`,
+          orientation: state.orientation,
+          estimatedPrice: estPrice,
+          cropSpecsText,
+          retouchingIncluded,
+          retouchingNotes,
+          photoMeta: {
+            fileName: state.uploadedFile.name,
+            dimensions,
+            fileSizeMB,
+          },
+          folderUrl,
+          originalFileUrl,
+          previewFileUrl,
+          originalFileBlob: state.uploadedFile,
+        });
+        await refreshAdminOrderCount();
+      } catch (dbErr) {
+        console.warn('IndexedDB save skipped:', dbErr);
+      }
 
-      const msg = buildOrderMessage(uploadOk ? photoLink : '', orderId);
-      const url = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      if (waTab) { waTab.location.href = url; } else { window.location.href = url; }
+      const msg = buildOrderMessage(uploadOk ? folderUrl : '', finalOrderId);
+      state.lastOrderMessage = msg;
+      const waUrl = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+      // Update Progress Modal with outcome & clickable WhatsApp link
+      document.getElementById('progressModalTitle').textContent = uploadOk ? `Order ${finalOrderId} Ready!` : `Order ${finalOrderId} (Local Fallback)`;
+      document.getElementById('progressModalCloseBtn').classList.remove('hidden');
+      const summaryBox = document.getElementById('progressSummaryBox');
+      summaryBox.classList.remove('hidden');
+      summaryBox.className = 'rounded-2xl p-3.5 text-xs leading-relaxed border ' + (uploadOk
+        ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+        : 'bg-rose-50 border-rose-200 text-rose-900');
+      summaryBox.textContent = uploadOk
+        ? `Order #${finalOrderId} is saved! Your untouched original photo and framed preview are uploaded to Google Drive and logged in our Studio Orders Sheet. Tap below to send your order on WhatsApp.`
+        : `Upload issue: ${errorMsg}. Your Order ID #${finalOrderId} is included in the WhatsApp message—please attach your photo directly inside WhatsApp.`;
+
+      const waBtn = document.getElementById('progressWaLinkBtn');
+      waBtn.href = waUrl;
+      document.getElementById('progressActions').classList.remove('hidden');
 
       if (statusBox) {
-        statusBox.className = 'rounded-xl border px-3.5 py-3 text-xs leading-relaxed break-words ' + (uploadOk ? 'border-green-300 bg-green-50 text-green-800' : 'border-red-300 bg-red-50 text-red-800');
+        statusBox.className = 'rounded-xl border px-3.5 py-3 text-xs leading-relaxed break-words ' + (uploadOk
+          ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+          : 'border-rose-300 bg-rose-50 text-rose-800');
         statusBox.textContent = uploadOk
-          ? 'Order ' + orderId + ' created. Photos saved to Drive and linked in your WhatsApp message.'
-          : 'Drive upload failed: ' + uploadError;
+          ? `Order ${finalOrderId} created. Photos saved to Drive & logged to Google Sheet.`
+          : `Drive upload failed (${errorMsg}). Local Order ID ${finalOrderId} created.`;
       }
 
       if (uploadOk) {
-        showToast('Order ' + orderId + ' Created', 'Photos uploaded to Drive and Order ID added to WhatsApp. Just tap Send!');
+        showToast('Order ' + finalOrderId + ' Created', 'Photos saved to Drive & Google Sheet! Opening WhatsApp…');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
       } else {
-        if (framedFile) downloadFile(framedFile);
-        showToast('Drive Upload Issue', uploadError + ' Please attach your photo directly in WhatsApp.');
+        showToast('Drive Upload Issue', errorMsg);
       }
     }
 
@@ -1201,7 +1975,7 @@
         showToast('Upload Your Photo', 'Please upload the photo you want framed in Step 3 first.');
         return;
       }
-      const msg = buildOrderMessage();
+      const msg = buildOrderMessage('', 'MC-SHARE-' + Date.now().toString().slice(-4));
       if (!msg) return;
       const framedFile = await buildFramedPreviewFile();
       const files = framedFile ? [state.uploadedFile, framedFile] : [state.uploadedFile];
@@ -1212,17 +1986,18 @@
       }
     }
 
-    // ==================== STUDIO ADMIN DASHBOARD ====================
+    // ==================== STUDIO ADMIN DASHBOARD (GOOGLE SHEET + LOCAL MERGE) ====================
     function handleAdminToggle() {
       const adminVisible = !document.getElementById('adminView').classList.contains('hidden');
       if (adminVisible) {
         switchView('studio');
         return;
       }
-      if (state.adminUnlocked) {
+      if (state.adminPin) {
         switchView('admin');
       } else {
         document.getElementById('adminPinInput').value = '';
+        document.getElementById('adminPinError').classList.add('hidden');
         document.getElementById('adminPinModal').classList.remove('hidden');
         document.getElementById('adminPinInput').focus();
       }
@@ -1232,18 +2007,43 @@
       document.getElementById('adminPinModal').classList.add('hidden');
     }
 
-    function verifyAdminPin() {
+    async function verifyAdminPin() {
       const val = document.getElementById('adminPinInput').value.trim();
-      if (val === ADMIN_PIN) {
-        state.adminUnlocked = true;
+      const errEl = document.getElementById('adminPinError');
+      const btn = document.getElementById('verifyPinBtn');
+      if (!val) {
+        errEl.textContent = 'Please enter your Studio Admin PIN.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Verifying…';
+
+      try {
+        const res = await postToAppsScript({ action: 'getOrders', adminPin: val });
+        state.adminPin = val;
+        state.adminSheetUrl = res.sheetUrl || '';
         closeAdminPinModal();
-        switchView('admin');
-      } else {
-        showToast('Incorrect PIN', 'Please enter your Studio Admin PIN.');
+        switchView('admin', res);
+      } catch (err) {
+        const msg = err && err.message ? err.message : 'Verification failed.';
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Dashboard';
       }
     }
 
-    async function switchView(viewName) {
+    function lockAdminSession() {
+      state.adminPin = '';
+      switchView('studio');
+      showToast('Admin Locked', 'Studio Admin session locked.');
+    }
+
+    async function switchView(viewName, preloadedServerData) {
       const studioEl = document.getElementById('studioView');
       const adminEl = document.getElementById('adminView');
       const labelEl = document.getElementById('toggleViewLabel');
@@ -1251,8 +2051,9 @@
       if (viewName === 'admin') {
         studioEl.classList.add('hidden');
         adminEl.classList.remove('hidden');
-        labelEl.textContent = 'Customer Studio';
-        await renderAdminOrders();
+        labelEl.textContent = 'Back to Studio';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        await loadAndRenderAdminOrders(preloadedServerData);
       } else {
         adminEl.classList.add('hidden');
         studioEl.classList.remove('hidden');
@@ -1269,71 +2070,171 @@
       }
     }
 
-    async function renderAdminOrders() {
+    async function loadAndRenderAdminOrders(preloadedServerData) {
       const container = document.getElementById('adminOrdersContainer');
-      const orders = await getAllOrdersFromDB();
-      document.getElementById('adminOrderBadge').textContent = orders.length;
+      const banner = document.getElementById('adminSyncBanner');
+      container.innerHTML = '<div class="bg-white rounded-3xl border border-stone-200 p-8 text-center text-sm text-stone-500">Loading orders from Google Sheet…</div>';
 
-      if (!orders.length) {
+      let sheetOrders = [];
+      let sheetSynced = false;
+      let syncNote = '';
+
+      try {
+        const serverData = preloadedServerData || await postToAppsScript({ action: 'getOrders', adminPin: state.adminPin });
+        sheetOrders = serverData.orders || [];
+        if (serverData.sheetUrl) {
+          state.adminSheetUrl = serverData.sheetUrl;
+          const sheetBtn = document.getElementById('openOrdersSheetBtn');
+          const safeSheet = safeExternalUrl(serverData.sheetUrl, ['docs.google.com', 'drive.google.com']);
+          if (safeSheet) {
+            sheetBtn.href = safeSheet;
+            document.getElementById('openOrdersSheetLabel').textContent = 'Open Orders Google Sheet';
+          }
+        }
+        sheetSynced = true;
+      } catch (err) {
+        syncNote = err && err.message ? err.message : 'Could not fetch from Google Sheet.';
+      }
+
+      const localOrders = await getAllOrdersFromDB();
+      const localMap = new Map(localOrders.map((o) => [o.orderId, o]));
+
+      // Merge Google Sheet orders (primary) + any local-only orders not yet in Sheet
+      const mergedMap = new Map();
+      sheetOrders.forEach((ord) => {
+        const localMatch = localMap.get(ord.orderId);
+        mergedMap.set(ord.orderId, {
+          ...ord,
+          source: 'Google Sheet',
+          originalFileBlob: localMatch ? localMatch.originalFileBlob : null,
+        });
+      });
+      localOrders.slice().reverse().forEach((ord) => {
+        if (!mergedMap.has(ord.orderId)) {
+          mergedMap.set(ord.orderId, { ...ord, source: 'Browser Cache' });
+        }
+      });
+
+      const mergedOrders = Array.from(mergedMap.values());
+      document.getElementById('adminOrderBadge').textContent = mergedOrders.length;
+
+      banner.classList.remove('hidden');
+      if (sheetSynced) {
+        banner.className = 'mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900 px-4 py-3 text-xs';
+        banner.textContent = `Synced with Google Sheet (${sheetOrders.length} sheet orders, ${mergedOrders.length} total shown).`;
+      } else {
+        banner.className = 'mt-4 rounded-2xl border border-amber-200 bg-amber-50 text-amber-900 px-4 py-3 text-xs';
+        banner.textContent = `Showing local browser orders only (${syncNote}).`;
+      }
+
+      if (!mergedOrders.length) {
         container.innerHTML = `
           <div class="bg-white rounded-3xl border border-stone-200 p-10 text-center space-y-3">
-            <p class="text-base font-bold text-charcoal">No customer orders submitted yet</p>
+            <p class="text-base font-bold text-charcoal">No customer orders found yet</p>
             <p class="text-xs text-stone-500 max-w-md mx-auto">
-              Switch back to the Customer Studio to place a test order.
+              Placed orders appear here automatically from your Google Sheet and local studio cache.
             </p>
-            <button type="button" onclick="switchView('studio')" class="mt-2 px-4 py-2 rounded-xl bg-charcoal text-ivory text-xs font-semibold">Go to Frame Studio</button>
+            <button type="button" onclick="switchView('studio')" class="mt-2 px-5 py-2.5 rounded-full bg-brand text-white text-xs font-bold">Go to Frame Studio</button>
           </div>
         `;
         return;
       }
 
-      const sorted = [...orders].reverse();
-      container.innerHTML = sorted.map((ord) => {
-        const cleanPhone = ord.customer.phone.replace(/[^0-9]/g, '');
+      container.innerHTML = mergedOrders.map((ord) => {
+        const cleanPhone = String(ord.customer.phone || '').replace(/[^0-9]/g, '').slice(-10);
         const waFollowupMsg = encodeURIComponent(
           `Hello ${ord.customer.name}, thank you for ordering from TheMomentCraft (${SITE_DOMAIN}) — Order #${ord.orderId} (${ord.frameStyle}, ${ord.frameSize}). We have received your high-res photo! Total is ₹${ord.estimatedPrice}. Reply here to confirm retouching & UPI payment.`
         );
+        const safeFolderUrl = safeExternalUrl(ord.folderUrl, ['drive.google.com', 'docs.google.com']);
+        const safeOrigUrl = safeExternalUrl(ord.originalFileUrl, ['drive.google.com', 'docs.google.com']);
+        const cropDisplay = ord.cropSpecsText || (ord.cropSpecs ? `Zoom ${ord.cropSpecs.zoom}, X ${ord.cropSpecs.panX}, Y ${ord.cropSpecs.panY}` : 'Default');
+
+        const statusOptionsHtml = ALLOWED_STATUSES.map((st) => {
+          const sel = st === ord.paymentStatus ? 'selected' : '';
+          return `<option value="${escapeHtml(st)}" ${sel}>${escapeHtml(st)}</option>`;
+        }).join('');
 
         return `
           <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             <div class="lg:col-span-5 space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-base font-bold text-charcoal">#${ord.orderId}</span>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">${ord.paymentStatus}</span>
-                <span class="text-[11px] text-stone-400">${ord.createdAt}</span>
+                <span class="text-base font-extrabold text-charcoal">#${escapeHtml(ord.orderId)}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">${escapeHtml(ord.source || 'Order')}</span>
+                <span class="text-[11px] text-stone-400">${escapeHtml(ord.createdAt)}</span>
               </div>
-              <p class="text-sm font-semibold text-charcoal">${ord.customer.name} • <span class="text-bronze">+91 ${ord.customer.phone}</span></p>
-              <p class="text-xs text-stone-600"><strong>Address:</strong> ${ord.customer.address}</p>
-              <p class="text-xs text-stone-500"><strong>Email:</strong> ${ord.customer.email || '-'}</p>
+              <p class="text-sm font-bold text-charcoal">${escapeHtml(ord.customer.name)} • <span class="text-brand">+91 ${escapeHtml(cleanPhone)}</span></p>
+              <p class="text-xs text-stone-600"><strong>Address:</strong> ${escapeHtml(ord.customer.address)}</p>
+              <p class="text-xs text-stone-500"><strong>Email:</strong> ${escapeHtml(ord.customer.email || '-')}</p>
+              <div class="pt-1 flex items-center gap-2">
+                <label class="text-[11px] font-semibold text-stone-500">Status:</label>
+                <select data-status-order="${escapeHtml(ord.orderId)}" class="admin-status-select rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-semibold bg-ivory text-charcoal">
+                  ${statusOptionsHtml}
+                </select>
+              </div>
             </div>
 
-            <div class="lg:col-span-4 rounded-2xl bg-cream/70 p-3.5 text-xs space-y-1 text-stone-700 border border-stone-200/70">
-              <p><strong>Frame:</strong> ${ord.frameStyle} (${ord.frameSize}, ${ord.orientation})</p>
-              <p><strong>Est. Amount:</strong> ₹${ord.estimatedPrice}</p>
-              <p><strong>Crop/Zoom:</strong> Zoom ${ord.cropSpecs.zoom}, X ${ord.cropSpecs.panX}, Y ${ord.cropSpecs.panY}</p>
-              <p><strong>Retouching:</strong> ${ord.retouchingIncluded ? 'Yes' : 'No'} — <em>${ord.retouchingNotes}</em></p>
-              <p class="text-sage font-semibold pt-0.5">Master File: ${ord.photoMeta.fileName} (${ord.photoMeta.dimensions} • ${ord.photoMeta.fileSizeMB} MB)</p>
+            <div class="lg:col-span-4 rounded-2xl bg-cream/60 p-3.5 text-xs space-y-1 text-stone-700 border border-stone-200/70">
+              <p><strong>Frame:</strong> ${escapeHtml(ord.frameStyle)} (${escapeHtml(ord.frameSize)}, ${escapeHtml(ord.orientation)})</p>
+              <p><strong>White Border:</strong> ${escapeHtml(ord.whiteBorder || 'Yes (White Mat)')}</p>
+              <p><strong>Est. Amount:</strong> ₹${escapeHtml(ord.estimatedPrice)}</p>
+              <p><strong>Crop/Zoom:</strong> ${escapeHtml(cropDisplay)}</p>
+              <p><strong>Retouching:</strong> ${ord.retouchingIncluded ? 'Yes' : 'No'} — <em>${escapeHtml(ord.retouchingNotes || 'None')}</em></p>
+              <p class="text-sage font-semibold pt-0.5 truncate">Master: ${escapeHtml(ord.photoMeta.fileName)} (${escapeHtml(ord.photoMeta.dimensions)} • ${escapeHtml(ord.photoMeta.fileSizeMB)} MB)</p>
             </div>
 
             <div class="lg:col-span-3 flex flex-col gap-2">
-              <button type="button" onclick="downloadOriginalMaster('${ord.orderId}')" class="w-full py-2.5 px-4 rounded-xl bg-charcoal hover:bg-stone-800 text-ivory text-xs font-semibold transition flex items-center justify-center gap-2">
-                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                <span>Download Original Full-Res</span>
-              </button>
-              <a href="https://wa.me/91${cleanPhone}?text=${waFollowupMsg}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-semibold transition text-center">
-                WhatsApp Customer for Payment
-              </a>
+              ${safeFolderUrl ? `
+                <a href="${safeFolderUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-espresso hover:bg-charcoal text-white text-xs font-semibold transition text-center">
+                  Open Drive Folder (Photos)
+                </a>
+              ` : ''}
+              ${ord.originalFileBlob ? `
+                <button type="button" data-download-order="${escapeHtml(ord.orderId)}" class="admin-download-btn w-full py-2.5 px-4 rounded-xl bg-charcoal hover:bg-stone-800 text-ivory text-xs font-semibold transition">
+                  Download Local Full-Res
+                </button>
+              ` : (safeOrigUrl ? `
+                <a href="${safeOrigUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-charcoal text-xs font-semibold transition text-center">
+                  View Original on Drive
+                </a>
+              ` : '')}
+              ${cleanPhone ? `
+                <a href="https://wa.me/91${cleanPhone}?text=${waFollowupMsg}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-semibold transition text-center">
+                  WhatsApp Customer
+                </a>
+              ` : ''}
             </div>
           </div>
         `;
       }).join('');
+
+      // Attach safe event listeners without string-interpolated inline JS
+      container.querySelectorAll('.admin-download-btn').forEach((btn) => {
+        btn.addEventListener('click', () => downloadOriginalMaster(btn.dataset.downloadOrder));
+      });
+      container.querySelectorAll('.admin-status-select').forEach((sel) => {
+        sel.addEventListener('change', () => updateSheetOrderStatus(sel.dataset.statusOrder, sel.value));
+      });
+    }
+
+    async function updateSheetOrderStatus(orderId, newStatus) {
+      try {
+        await postToAppsScript({
+          action: 'updateOrderStatus',
+          adminPin: state.adminPin,
+          orderId,
+          status: newStatus,
+        });
+        showToast('Status Updated', `Order #${orderId} updated to "${newStatus}" in Google Sheet.`);
+      } catch (err) {
+        showToast('Update Failed', err && err.message ? err.message : 'Could not update status in Google Sheet.');
+      }
     }
 
     async function downloadOriginalMaster(orderId) {
       const orders = await getAllOrdersFromDB();
       const ord = orders.find((o) => o.orderId === orderId);
       if (!ord || !ord.originalFileBlob) {
-        showToast('File Unavailable', 'Original photo blob was not found in local storage.');
+        showToast('File Unavailable Locally', 'Please use "Open Drive Folder (Photos)" to download from Google Drive.');
         return;
       }
 
@@ -1364,7 +2265,7 @@
       document.getElementById('toastTitle').textContent = title;
       document.getElementById('toastMessage').textContent = message;
 
-      banner.classList.remove('translate-y-[-20px]', 'opacity-0', 'pointer-events-none');
+      banner.classList.remove('translate-y-[20px]', 'opacity-0', 'pointer-events-none');
       banner.classList.add('translate-y-0', 'opacity-100');
 
       if (toastTimer) clearTimeout(toastTimer);
@@ -1373,7 +2274,7 @@
 
     function hideToast() {
       const banner = document.getElementById('toastBanner');
-      banner.classList.add('translate-y-[-20px]', 'opacity-0', 'pointer-events-none');
+      banner.classList.add('translate-y-[20px]', 'opacity-0', 'pointer-events-none');
       banner.classList.remove('translate-y-0', 'opacity-100');
     }
   </script>
