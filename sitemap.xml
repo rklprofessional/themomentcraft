@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://themomentcraft.in/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://themomentcraft.in/assets/hero-wedding.jpg</image:loc>
+      <image:title>TheMomentCraft — Wedding Portrait in Walnut Heritage &amp; Antique Gold Frame</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://themomentcraft.in/assets/hero-family.jpg</image:loc>
+      <image:title>TheMomentCraft — Family Portrait in Classic Teak Wood Frame</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://themomentcraft.in/assets/gallery-wall.jpg</image:loc>
+      <image:title>TheMomentCraft — Custom Gallery Wall Framing in Delhi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://themomentcraft.in/assets/tabletop-gifts.jpg</image:loc>
+      <image:title>TheMomentCraft — Handcrafted Tabletop Photo Frames</image:title>
+    </image:image>
+  </url>
+</urlset>
